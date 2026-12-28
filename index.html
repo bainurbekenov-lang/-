@@ -124,7 +124,6 @@
   </header>
 
   <main>
-    <!-- Тіркелу / Кіру -->
     <section class="card" id="authCard">
       <h2>Тіркелу / Кіру</h2>
       <p class="muted">Студент немесе әкімші ретінде кіріңіз. Әкімші аккаунты автоматты түрде <strong>super_admin</strong> рөлін алады.</p>
@@ -135,7 +134,6 @@
       </form>
     </section>
 
-    <!-- QR-код арқылы жылдам өту -->
     <section class="card">
       <h2>QR-код арқылы кіру</h2>
       <div class="qr-box">
@@ -150,7 +148,6 @@
       </div>
     </section>
 
-    <!-- Студент/Қолданушы кабинеті -->
     <div id="workspace" class="hidden" style="display:grid; gap:18px;">
       <section class="card">
         <div class="row" style="justify-content: space-between;">
@@ -197,7 +194,6 @@
       </section>
     </div>
 
-    <!-- Админ панель -->
     <section class="card hidden" id="adminCard">
       <h2>Админ панель (Real-Time)</h2>
       <p class="muted">Тіркелген қолданушылар тізімі және рөл басқару.</p>
@@ -217,7 +213,6 @@
       </div>
     </section>
 
-    <!-- Audit Log -->
     <section class="card">
       <h2>Audit Log</h2>
       <div id="auditLogList" class="muted">Жазбалар жүктелуде...</div>
@@ -242,10 +237,11 @@
     };
 
     const SUPER_ADMIN_EMAIL = "bainurbekenov@gmail.com";
+    const PUBLIC_URL = "https://bainurbekenov-lang.github.io/-/";
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    const shareUrl = window.location.href;
+    const shareUrl = window.location.protocol.startsWith("http") ? window.location.href : PUBLIC_URL;
     document.getElementById("linkText").textContent = shareUrl;
     document.getElementById("qrImg").src =
       `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(shareUrl)}`;
