@@ -8,23 +8,25 @@
   <style>
     :root {
       --bg: #050b16;
-      --panel: #0b1528;
+      --panel: rgba(11, 21, 40, 0.9);
       --panel-2: #11203b;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #0ea5e9;
-      --accent-glow: rgba(14, 165, 233, 0.28);
+      --accent-2: #38bdf8;
+      --accent-glow: rgba(14, 165, 233, 0.32);
       --ok: #10b981;
-      --border: rgba(148, 163, 184, 0.18);
+      --border: rgba(148, 163, 184, 0.2);
     }
     [data-theme="light"] {
-      --bg: #f1f5f9;
-      --panel: #ffffff;
+      --bg: #eef4fb;
+      --panel: rgba(255, 255, 255, 0.94);
       --panel-2: #e2e8f0;
       --text: #0f172a;
       --muted: #475569;
       --accent: #0284c7;
-      --accent-glow: rgba(2, 132, 199, 0.18);
+      --accent-2: #0369a1;
+      --accent-glow: rgba(2, 132, 199, 0.2);
       --ok: #059669;
       --border: rgba(15, 23, 42, 0.14);
     }
@@ -32,19 +34,22 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 85% 8%, var(--accent-glow), transparent 36%),
+        radial-gradient(circle at 10% 90%, rgba(16, 185, 129, 0.12), transparent 40%),
+        var(--bg);
       color: var(--text);
       line-height: 1.6;
+      min-height: 100vh;
     }
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(11, 21, 40, 0.92);
-      backdrop-filter: blur(10px);
+      background: var(--panel);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
-    [data-theme="light"] header { background: rgba(255, 255, 255, 0.94); }
     .nav-wrap {
       max-width: 1240px;
       margin: 0 auto;
@@ -54,10 +59,11 @@
       align-items: center;
       justify-content: space-between;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.08rem; }
     .brand small { display: block; font-size: 0.68rem; color: var(--muted); letter-spacing: 0.08em; font-weight: 600; }
     .desktop-nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .desktop-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .mobile-top-controls { display: none; align-items: center; gap: 8px; }
     .nav-btn {
       background: transparent;
       color: var(--muted);
@@ -71,10 +77,10 @@
     }
     .nav-btn.active, .nav-btn:hover { color: var(--text); background: var(--panel-2); border-color: var(--border); }
     .burger-btn {
-      display: none;
       width: 42px;
       height: 42px;
       padding: 0;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 1.25rem;
@@ -82,6 +88,19 @@
       background: var(--panel-2);
       color: var(--text);
       border-radius: 10px;
+    }
+    .theme-btn {
+      height: 42px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-weight: 700;
     }
     button, input, select {
       font: inherit;
@@ -92,18 +111,22 @@
       color: var(--text);
     }
     button { cursor: pointer; font-weight: 600; }
-    .btn-primary { background: var(--accent); color: #041220; border: none; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #041220; border: none; }
     .btn-ok { background: var(--ok); color: #042115; border: none; }
     .container { max-width: 1240px; margin: 34px auto; padding: 0 20px 64px; display: grid; gap: 20px; }
     .hero {
-      background: radial-gradient(circle at 20% 20%, var(--accent-glow), transparent 55%), var(--panel);
+      background:
+        radial-gradient(circle at 18% 20%, var(--accent-glow), transparent 55%),
+        linear-gradient(145deg, rgba(14, 165, 233, 0.08), transparent 60%),
+        var(--panel);
       border: 1px solid var(--border);
       border-radius: 26px;
       padding: clamp(44px, 8vw, 84px) clamp(28px, 6vw, 64px);
       display: grid;
       gap: 22px;
-      min-height: 420px;
+      min-height: 440px;
       align-content: center;
+      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.28);
     }
     .pill {
       display: inline-flex;
@@ -117,26 +140,30 @@
       border: 1px solid var(--border);
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
-    h1 { margin: 0; font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.08; }
+    h1 { margin: 0; font-size: clamp(2.4rem, 5vw, 3.9rem); line-height: 1.06; letter-spacing: -0.02em; }
     h1 span { color: var(--accent); }
     h2 { margin: 0 0 8px; font-size: 1.5rem; }
     .muted { color: var(--muted); }
-    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 22px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
     .stat-num { font-size: 2rem; font-weight: 800; color: var(--accent); margin-top: 4px; }
-    .mod-card {
+    .mod-card, .quiz-pick {
       background: var(--panel-2);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
       cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .mod-card.done { border-color: rgba(16, 185, 129, 0.55); }
+    .mod-card:hover, .quiz-pick:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .mod-card.done { border-color: rgba(16, 185, 129, 0.6); }
+    .quiz-pick.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
     .q-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
     .opt {
       display: flex;
@@ -160,7 +187,7 @@
     .reading-box ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
     table { width: 100%; border-collapse: collapse; margin-top: 8px; }
     th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
-    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: var(--panel-2); border: 1px solid var(--border); }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: var(--panel-2); border: 1px solid var(--border); }
     .badge.ok { color: var(--ok); border-color: rgba(16, 185, 129, 0.45); }
     .hidden { display: none !important; }
     .toast {
@@ -176,7 +203,6 @@
     }
     .log-item { padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 0.9rem; }
 
-    /* Мобилдик каптал меню (Drawer) */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -234,12 +260,12 @@
 
     @media (max-width: 900px) {
       .desktop-nav, .desktop-actions { display: none; }
-      .burger-btn { display: inline-flex; }
+      .mobile-top-controls { display: flex; }
       .nav-wrap { padding: 10px 16px; }
       .container { margin: 16px auto; padding: 0 12px 48px; }
       .hero { padding: 28px 18px; min-height: auto; }
       .card { padding: 16px; }
-      .grid-4, .grid-3 { grid-template-columns: 1fr; }
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
       .modal-card { padding: 20px 16px; }
     }
   </style>
@@ -267,16 +293,18 @@
         </select>
         <button type="button" class="qr-open-btn">QR</button>
         <span class="muted user-chip-label">Қонақ</span>
-        <button type="button" class="theme-toggle-btn">🌙 / ☀️</button>
+        <button type="button" class="theme-btn theme-toggle-btn">🌙 / ☀️</button>
         <button type="button" class="btn-primary auth-open-btn" data-i18n="authBtn">Кіру / Тіркелу</button>
         <button type="button" class="hidden logout-action-btn" data-i18n="logoutBtn">Шығу</button>
       </div>
 
-      <button type="button" class="burger-btn" id="burgerBtn" aria-label="Menu">☰</button>
+      <div class="mobile-top-controls">
+        <button type="button" class="theme-btn theme-toggle-btn" aria-label="Theme">🌓</button>
+        <button type="button" class="burger-btn" id="burgerBtn" aria-label="Menu">☰</button>
+      </div>
     </div>
   </header>
 
-  <!-- Мобилдик Drawer меню -->
   <div class="drawer-backdrop hidden" id="mobileDrawer">
     <aside class="drawer-panel">
       <div class="drawer-top">
@@ -297,7 +325,7 @@
           <option value="en">English</option>
         </select>
         <button type="button" class="qr-open-btn">QR-код</button>
-        <button type="button" class="theme-toggle-btn">🌙 / ☀️</button>
+        <button type="button" class="theme-toggle-btn" data-i18n="themeBtn">Фон ауыстыру (🌙/☀️)</button>
         <button type="button" class="btn-primary auth-open-btn" data-i18n="authBtn">Кіру / Тіркелу</button>
         <button type="button" class="hidden logout-action-btn" data-i18n="logoutBtn">Шығу</button>
       </div>
@@ -307,12 +335,17 @@
   <main class="container">
     <section id="page-home">
       <div class="hero">
-        <div class="pill"><span class="dot"></span> <span data-i18n="pill">Дипломдық жоба • Киберқауіпсіздік платформасы</span></div>
+        <div class="pill"><span class="dot"></span> <span data-i18n="pill">Enterprise SaaS • Киберқауіпсіздік платформасы</span></div>
         <h1><span>CyberGuard</span> KZ</h1>
-        <p class="muted" style="max-width:740px; margin:0; font-size:1.1rem;" data-i18n="heroDesc">
-          Фишинг, QR-алаяқтық, әлеуметтік инженерия және цифрлық гигиена бойынша оқыту және тестілеу платформасы.
+        <p class="muted" style="max-width:740px; margin:0; font-size:1.12rem;" data-i18n="heroDesc">
+          Фишинг, QR-алаяқтық, әлеуметтік инженерия және цифрлық гигиена бойынша 8 модульдік оқыту және 2 деңгейлі тестілеу платформасы.
         </p>
-        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:6px;">
+        <div class="grid-3" style="margin-top:4px;">
+          <div class="card" style="padding:16px;"><div class="muted" data-i18n="kpiModules">Оқу модульдері</div><div class="stat-num">8</div></div>
+          <div class="card" style="padding:16px;"><div class="muted" data-i18n="kpiTests">Тест жинақтары</div><div class="stat-num">2</div></div>
+          <div class="card" style="padding:16px;"><div class="muted" data-i18n="kpiLangs">Тілдік қолдау</div><div class="stat-num">3</div></div>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:4px;">
           <button class="btn-primary auth-open-btn" type="button" style="padding:13px 26px; font-size:1.05rem;" data-i18n="authBtn">Кіру / Тіркелу</button>
         </div>
       </div>
@@ -366,14 +399,34 @@
       </div>
     </section>
 
-    <section id="page-quiz" class="hidden">
+    <section id="page-quiz" class="hidden" style="display:grid; gap:16px;">
+      <div class="card">
+        <h2 data-i18n="quizTitle">Тест тапсыру (2 тест)</h2>
+        <p class="muted" data-i18n="quizDesc">Қажетті тестті таңдап, жауап беріңіз. Нәтиже Firestore-ға сақталады.</p>
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="quiz-pick active" data-quiz-id="test1">
+            <div>
+              <span class="badge">TEST 1</span>
+              <h3 style="margin:8px 0 4px;" data-i18n="test1Title">1-тест: Кибергигиена негіздері</h3>
+              <p class="muted" style="margin:0;" data-i18n="test1Desc">Пароль, 2FA, домен және күнделікті қауіпсіздік (5 сұрақ).</p>
+            </div>
+            <strong id="bestTest1"></strong>
+          </div>
+          <div class="quiz-pick" data-quiz-id="test2">
+            <div>
+              <span class="badge">TEST 2</span>
+              <h3 style="margin:8px 0 4px;" data-i18n="test2Title">2-тест: Фишинг және QR-симулятор</h3>
+              <p class="muted" style="margin:0;" data-i18n="test2Desc">Практикалық шабуыл сценарийлері мен инцидентке әрекет (5 сұрақ).</p>
+            </div>
+            <strong id="bestTest2"></strong>
+          </div>
+        </div>
+      </div>
+
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <div>
-            <h2 data-i18n="quizTitle">Киберқауіпсіздік бойынша тест</h2>
-            <p class="muted" data-i18n="quizDesc">Барлығы 5 сұрақ. Әр сұраққа бір дұрыс жауап таңдаңыз.</p>
-          </div>
-          <span class="badge">5</span>
+          <h3 id="activeQuizHeading" style="margin:0;"></h3>
+          <span class="badge" id="activeQuizBadge">TEST 1 • 5</span>
         </div>
         <form id="quizForm" style="margin-top:14px;"></form>
         <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:12px;">
@@ -402,7 +455,7 @@
         <h2 data-i18n="resultsList">Барлық тест нәтижелері</h2>
         <div style="overflow-x:auto;">
           <table>
-            <thead><tr><th data-i18n="thUser">Пайдаланушы</th><th data-i18n="thScore">Нәтиже</th><th data-i18n="thPct">Пайызы</th><th data-i18n="thLevel">Деңгейі</th></tr></thead>
+            <thead><tr><th data-i18n="thUser">Пайдаланушы</th><th data-i18n="thTest">Тест</th><th data-i18n="thScore">Нәтиже</th><th data-i18n="thPct">Пайызы</th><th data-i18n="thLevel">Деңгейі</th></tr></thead>
             <tbody id="adminResultsBody"></tbody>
           </table>
         </div>
@@ -465,54 +518,66 @@
     const I18N = {
       kk: {
         navHome: "Басты бет", navCabinet: "Жеке кабинет", navQuiz: "Тест тапсыру", navAdmin: "Әкімші панелі",
-        authBtn: "Кіру / Тіркелу", logoutBtn: "Шығу", guest: "Қонақ",
-        pill: "Дипломдық жоба • Киберқауіпсіздік платформасы",
-        heroDesc: "Фишинг, QR-алаяқтық, әлеуметтік инженерия және цифрлық гигиена бойынша оқыту және тестілеу платформасы.",
+        authBtn: "Кіру / Тіркелу", logoutBtn: "Шығу", guest: "Қонақ", themeBtn: "Фон ауыстыру (🌙/☀️)",
+        pill: "Enterprise SaaS • Киберқауіпсіздік платформасы",
+        heroDesc: "Фишинг, QR-алаяқтық, әлеуметтік инженерия және цифрлық гигиена бойынша 8 модульдік оқыту және 2 деңгейлі тестілеу платформасы.",
+        kpiModules: "Оқу модульдері", kpiTests: "Тест жинақтары", kpiLangs: "Тілдік қолдау",
         authTitle: "Тіркелу / Жүйеге кіру", namePh: "Аты-жөні", emailPh: "Email",
         needAuth: "Модуль мен тестке кіру үшін алдымен тіркеліңіз",
         cabinetTitle: "Жеке кабинет — 8 оқу модулі", donePrefix: "Аяқталды", openMod: "Модульді оқу", doneBadge: "Аяқталды", openBadge: "Ашу",
         backCabinet: "← Кабинетке оралу", readingBadge: "Оқылуда", theoryLabel: "Толық теория", caseLabel: "Өмірден нақты мысал",
         rulesLabel: "Қорғану ережелері", prevMod: "← Алдыңғы модуль", nextMod: "Келесі модуль →", completeMod: "Модульді аяқтау",
-        quizTitle: "Киберқауіпсіздік бойынша тест", quizDesc: "Барлығы 5 сұрақ. Әр сұраққа бір дұрыс жауап таңдаңыз.", submitQuiz: "Тестті аяқтау",
+        quizTitle: "Тест тапсыру (2 тест)", quizDesc: "Қажетті тестті таңдап, жауап беріңіз. Нәтиже Firestore-ға сақталады.",
+        test1Title: "1-тест: Кибергигиена негіздері", test1Desc: "Пароль, 2FA, домен және күнделікті қауіпсіздік (5 сұрақ).",
+        test2Title: "2-тест: Фишинг және QR-симулятор", test2Desc: "Практикалық шабуыл сценарийлері мен инцидентке әрекет (5 сұрақ).",
+        bestPrefix: "Үздік", submitQuiz: "Тестті аяқтау",
         statUsers: "Тіркелген пайдаланушылар", statAttempts: "Тапсырылған тесттер саны", statAvg: "Орташа нәтиже",
         usersList: "Пайдаланушылар тізімі", resultsList: "Барлық тест нәтижелері",
-        thName: "Аты", thRole: "Рөлі", thAction: "Әрекет", thUser: "Пайдаланушы", thScore: "Нәтиже", thPct: "Пайызы", thLevel: "Деңгейі",
+        thName: "Аты", thRole: "Рөлі", thAction: "Әрекет", thUser: "Пайдаланушы", thTest: "Тест", thScore: "Нәтиже", thPct: "Пайызы", thLevel: "Деңгейі",
         qrTitle: "QR-код арқылы кіру", copyLink: "Сілтемені көшіру", close: "Жабу",
-        connected: "Firestore қосулы", copied: "Көшірілді", loggedIn: "Сәтті кірдіңіз", modDone: "Модуль аяқталды", quizSaved: "Нәтиже сақталды"
+        connected: "Firestore қосулы", copied: "Көшірілді", loggedIn: "Жеке кабинетке өттіңіз", modDone: "Модуль аяқталды", quizSaved: "Нәтиже сақталды"
       },
       ru: {
-        navHome: "Главная", navCabinet: "Кабинет", navQuiz: "Тест", navAdmin: "Админ-панель",
-        authBtn: "Вход / Регистрация", logoutBtn: "Выйти", guest: "Гость",
-        pill: "Дипломный проект • Платформа кибербезопасности",
-        heroDesc: "Платформа обучения и тестирования по фишингу, QR-мошенничеству, социальной инженерии и цифровой гигиене.",
+        navHome: "Главная", navCabinet: "Кабинет", navQuiz: "Тесты", navAdmin: "Админ-панель",
+        authBtn: "Вход / Регистрация", logoutBtn: "Выйти", guest: "Гость", themeBtn: "Сменить фон (🌙/☀️)",
+        pill: "Enterprise SaaS • Платформа кибербезопасности",
+        heroDesc: "Платформа обучения (8 модулей) и тестирования (2 теста) по фишингу, QR-мошенничеству и цифровой гигиене.",
+        kpiModules: "Модулей", kpiTests: "Тестов", kpiLangs: "Языка",
         authTitle: "Регистрация / Вход", namePh: "Имя", emailPh: "Email",
-        needAuth: "Сначала войдите в аккаунт для доступа к модулям и тесту",
+        needAuth: "Сначала войдите в аккаунт для доступа к модулям и тестам",
         cabinetTitle: "Кабинет — 8 модулей", donePrefix: "Завершено", openMod: "Открыть модуль", doneBadge: "Готово", openBadge: "Открыть",
         backCabinet: "← Назад в кабинет", readingBadge: "Чтение", theoryLabel: "Теория", caseLabel: "Пример из практики",
         rulesLabel: "Правила защиты", prevMod: "← Назад", nextMod: "Далее →", completeMod: "Завершить модуль",
-        quizTitle: "Тест по кибербезопасности", quizDesc: "5 вопросов. Выберите один правильный ответ на каждый вопрос.", submitQuiz: "Завершить тест",
+        quizTitle: "Тестирование (2 теста)", quizDesc: "Выберите тест и ответьте на вопросы. Результат сохраняется в Firestore.",
+        test1Title: "Тест 1: Основы кибергигиены", test1Desc: "Пароли, 2FA, домены и базовая защита (5 вопросов).",
+        test2Title: "Тест 2: Фишинг и QR-симулятор", test2Desc: "Практические сценарии атак и реагирование (5 вопросов).",
+        bestPrefix: "Лучший", submitQuiz: "Завершить тест",
         statUsers: "Пользователей", statAttempts: "Пройдено тестов", statAvg: "Средний результат",
         usersList: "Список пользователей", resultsList: "Результаты тестов",
-        thName: "Имя", thRole: "Роль", thAction: "Действие", thUser: "Пользователь", thScore: "Баллы", thPct: "Процент", thLevel: "Уровень",
+        thName: "Имя", thRole: "Роль", thAction: "Действие", thUser: "Пользователь", thTest: "Тест", thScore: "Баллы", thPct: "Процент", thLevel: "Уровень",
         qrTitle: "Вход по QR-коду", copyLink: "Копировать ссылку", close: "Закрыть",
-        connected: "Firestore подключён", copied: "Скопировано", loggedIn: "Вход выполнен", modDone: "Модуль завершён", quizSaved: "Результат сохранён"
+        connected: "Firestore подключён", copied: "Скопировано", loggedIn: "Переход в кабинет", modDone: "Модуль завершён", quizSaved: "Результат сохранён"
       },
       en: {
-        navHome: "Home", navCabinet: "Cabinet", navQuiz: "Quiz", navAdmin: "Admin",
-        authBtn: "Sign In / Sign Up", logoutBtn: "Sign Out", guest: "Guest",
-        pill: "Capstone Project • Cybersecurity Platform",
-        heroDesc: "Training and testing platform covering phishing, QR scams, social engineering, and digital hygiene.",
+        navHome: "Home", navCabinet: "Cabinet", navQuiz: "Quizzes", navAdmin: "Admin",
+        authBtn: "Sign In / Sign Up", logoutBtn: "Sign Out", guest: "Guest", themeBtn: "Switch Theme (🌙/☀️)",
+        pill: "Enterprise SaaS • Cybersecurity Platform",
+        heroDesc: "Training (8 modules) and testing (2 quizzes) platform covering phishing, QR scams, social engineering, and hygiene.",
+        kpiModules: "Modules", kpiTests: "Quizzes", kpiLangs: "Languages",
         authTitle: "Sign Up / Sign In", namePh: "Full name", emailPh: "Email",
-        needAuth: "Please sign in first to access modules and the quiz",
+        needAuth: "Please sign in first to access modules and quizzes",
         cabinetTitle: "Cabinet — 8 Modules", donePrefix: "Completed", openMod: "Open Module", doneBadge: "Done", openBadge: "Open",
         backCabinet: "← Back to Cabinet", readingBadge: "Reading", theoryLabel: "Theory", caseLabel: "Real-World Case",
         rulesLabel: "Protection Rules", prevMod: "← Previous", nextMod: "Next →", completeMod: "Complete Module",
-        quizTitle: "Cybersecurity Quiz", quizDesc: "5 questions. Select one correct answer per question.", submitQuiz: "Submit Quiz",
+        quizTitle: "Quizzes (2 Tests)", quizDesc: "Pick a test and answer all questions. Results sync to Firestore.",
+        test1Title: "Test 1: Cyber Hygiene Basics", test1Desc: "Passwords, 2FA, domains, and daily safety (5 questions).",
+        test2Title: "Test 2: Phishing & QR Simulator", test2Desc: "Practical attack scenarios and incident response (5 questions).",
+        bestPrefix: "Best", submitQuiz: "Submit Quiz",
         statUsers: "Registered Users", statAttempts: "Quiz Attempts", statAvg: "Average Score",
         usersList: "Users", resultsList: "Quiz Results",
-        thName: "Name", thRole: "Role", thAction: "Action", thUser: "User", thScore: "Score", thPct: "Percent", thLevel: "Level",
+        thName: "Name", thRole: "Role", thAction: "Action", thUser: "User", thTest: "Test", thScore: "Score", thPct: "Percent", thLevel: "Level",
         qrTitle: "QR Code Access", copyLink: "Copy Link", close: "Close",
-        connected: "Firestore connected", copied: "Copied", loggedIn: "Signed in", modDone: "Module completed", quizSaved: "Result saved"
+        connected: "Firestore connected", copied: "Copied", loggedIn: "Opened Cabinet", modDone: "Module completed", quizSaved: "Result saved"
       }
     };
 
@@ -559,18 +624,32 @@
         rules: { kk: ["Сеансты жабыңыз", "Хабарлаңыз"], ru: ["Закройте сессии", "Сообщите"], en: ["Revoke sessions", "Report"] } }
     ];
 
-    const QUESTIONS = [
-      { q: { kk: "1. Фишингтің басты белгісі?", ru: "1. Главный признак фишинга?", en: "1. Main sign of phishing?" },
-        opts: { kk: ["Логотип", "Асықтырып, күмәнді сілтеме сұрау", "Жұмыс уақыты"], ru: ["Логотип", "Срочность и подозрительная ссылка", "Рабочее время"], en: ["Logo", "Urgency and suspicious link", "Business hours"] }, ans: 1 },
-      { q: { kk: "2. Күдікті SMS келсе не істейсіз?", ru: "2. Что делать при подозрительном SMS?", en: "2. What to do on suspicious SMS?" },
-        opts: { kk: ["Сілтемеге өту", "Ресми қосымшадан тексеру", "PIN жазу"], ru: ["Перейти по ссылке", "Проверить в приложении", "Отправить PIN"], en: ["Click link", "Check official app", "Send PIN"] }, ans: 1 },
-      { q: { kk: "3. Сенімді құпиясөз?", ru: "3. Надёжный пароль?", en: "3. Strong password?" },
-        opts: { kk: ["Туған күн", "12+ таңба, әріп/сан/символ", "Логин"], ru: ["Дата рождения", "12+ символов, буквы/цифры/знаки", "Логин"], en: ["Birthdate", "12+ chars, mixed types", "Username"] }, ans: 1 },
-      { q: { kk: "4. 2FA не үшін қажет?", ru: "4. Зачем нужна 2FA?", en: "4. Why use 2FA?" },
-        opts: { kk: ["Жылдамдық", "Қосымша қорғаныс", "Кэш"], ru: ["Скорость", "Дополнительная защита", "Кэш"], en: ["Speed", "Extra protection", "Cache"] }, ans: 1 },
-      { q: { kk: "5. paypa1-secure.com қандай домен?", ru: "5. Что это за домен: paypa1-secure.com?", en: "5. What is paypa1-secure.com?" },
-        opts: { kk: ["Ресми", "Фишингтік", "Мемлекеттік"], ru: ["Официальный", "Фишинговый", "Государственный"], en: ["Official", "Phishing", "Government"] }, ans: 1 }
-    ];
+    const TESTS = {
+      test1: [
+        { q: { kk: "1. Фишингтің басты белгісі?", ru: "1. Главный признак фишинга?", en: "1. Main sign of phishing?" },
+          opts: { kk: ["Логотип", "Асықтырып, күмәнді сілтеме сұрау", "Жұмыс уақыты"], ru: ["Логотип", "Срочность и подозрительная ссылка", "Рабочее время"], en: ["Logo", "Urgency and suspicious link", "Business hours"] }, ans: 1 },
+        { q: { kk: "2. Күдікті SMS келсе не істейсіз?", ru: "2. Что делать при подозрительном SMS?", en: "2. What to do on suspicious SMS?" },
+          opts: { kk: ["Сілтемеге өту", "Ресми қосымшадан тексеру", "PIN жазу"], ru: ["Перейти по ссылке", "Проверить в приложении", "Отправить PIN"], en: ["Click link", "Check official app", "Send PIN"] }, ans: 1 },
+        { q: { kk: "3. Сенімді құпиясөз?", ru: "3. Надёжный пароль?", en: "3. Strong password?" },
+          opts: { kk: ["Туған күн", "12+ таңба, әріп/сан/символ", "Логин"], ru: ["Дата рождения", "12+ символов, буквы/цифры/знаки", "Логин"], en: ["Birthdate", "12+ chars, mixed types", "Username"] }, ans: 1 },
+        { q: { kk: "4. 2FA не үшін қажет?", ru: "4. Зачем нужна 2FA?", en: "4. Why use 2FA?" },
+          opts: { kk: ["Жылдамдық", "Қосымша қорғаныс", "Кэш"], ru: ["Скорость", "Дополнительная защита", "Кэш"], en: ["Speed", "Extra protection", "Cache"] }, ans: 1 },
+        { q: { kk: "5. paypa1-secure.com қандай домен?", ru: "5. Что это за домен: paypa1-secure.com?", en: "5. What is paypa1-secure.com?" },
+          opts: { kk: ["Ресми", "Фишингтік", "Мемлекеттік"], ru: ["Официальный", "Фишинговый", "Государственный"], en: ["Official", "Phishing", "Government"] }, ans: 1 }
+      ],
+      test2: [
+        { q: { kk: "1. Бейтаныс QR-кодты сканерлегенде не істеу керек?", ru: "1. Что делать при сканировании чужого QR?", en: "1. What to do after scanning an unknown QR?" },
+          opts: { kk: ["Дерек енгізу", "Доменді тексеріп, жабу", "SMS жіберу"], ru: ["Ввести данные", "Проверить домен и закрыть", "Отправить SMS"], en: ["Enter data", "Verify domain and close", "Send SMS"] }, ans: 1 },
+        { q: { kk: "2. Басшы атынан шұғыл аударым сұраса?", ru: "2. Срочный перевод от «руководителя»?", en: "2. Urgent transfer request from 'CEO'?" },
+          opts: { kk: ["Бірден жіберу", "Басқа арнамен растау", "Құпия сөз беру"], ru: ["Сразу отправить", "Подтвердить по другому каналу", "Дать пароль"], en: ["Send now", "Verify out-of-band", "Share password"] }, ans: 1 },
+        { q: { kk: "3. Күдікті .zip тіркемесін қалай өңдейсіз?", ru: "3. Как поступить с подозрительным .zip?", en: "3. How to handle a suspicious .zip?" },
+          opts: { kk: ["Ашу", "Жою немесе IT-ге хабарлау", "Макрос қосу"], ru: ["Открыть", "Удалить и сообщить в IT", "Включить макросы"], en: ["Open it", "Delete and report to IT", "Enable macros"] }, ans: 1 },
+        { q: { kk: "4. Ашық кафе Wi-Fi желісінде қандай қорғаныс тиімді?", ru: "4. Защита в публичном Wi-Fi?", en: "4. Best protection on public Wi-Fi?" },
+          opts: { kk: ["VPN + HTTPS", "Парольді өшіру", "Антивирус өшіру"], ru: ["VPN + HTTPS", "Отключить пароль", "Выключить антивирус"], en: ["VPN + HTTPS", "Disable lock", "Disable AV"] }, ans: 1 },
+        { q: { kk: "5. Аккаунт бұзылса ең алғашқы қадам?", ru: "5. Первый шаг при взломе аккаунта?", en: "5. First step after account compromise?" },
+          opts: { kk: ["Күту", "Парольді ауыстырып, сеансты жабу", "Пост жазу"], ru: ["Ждать", "Сменить пароль и закрыть сессии", "Написать пост"], en: ["Wait", "Reset password and revoke sessions", "Post online"] }, ans: 1 }
+      ]
+    };
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
@@ -638,6 +717,7 @@
     let session = JSON.parse(localStorage.getItem("cg_session") || "null");
     let completedModules = new Set(JSON.parse(localStorage.getItem("cg_modules") || "[]"));
     let activeModuleIndex = 0;
+    let activeTestId = "test1";
     let users = [];
     let results = [];
     let dbConnected = false;
@@ -707,8 +787,20 @@
     document.getElementById("prevModBtn").addEventListener("click", () => openModule(activeModuleIndex - 1));
     document.getElementById("nextModBtn").addEventListener("click", () => openModule(activeModuleIndex + 1));
 
+    function updateBestTestLabels() {
+      const myResults = session ? results.filter(r => r.email === session.email) : [];
+      ["test1", "test2"].forEach((tid, i) => {
+        const best = myResults.filter(r => (r.testId || "test1") === tid).reduce((m, r) => Math.max(m, r.pct || 0), 0);
+        document.getElementById(i === 0 ? "bestTest1" : "bestTest2").textContent = `${t("bestPrefix")}: ${best}%`;
+      });
+    }
+
     function renderQuiz() {
-      document.getElementById("quizForm").innerHTML = QUESTIONS.map((item, idx) => `
+      const qs = TESTS[activeTestId] || TESTS.test1;
+      document.querySelectorAll(".quiz-pick").forEach(el => el.classList.toggle("active", el.dataset.quizId === activeTestId));
+      document.getElementById("activeQuizHeading").textContent = t(activeTestId === "test1" ? "test1Title" : "test2Title");
+      document.getElementById("activeQuizBadge").textContent = `${activeTestId.toUpperCase()} • ${qs.length}`;
+      document.getElementById("quizForm").innerHTML = qs.map((item, idx) => `
         <div class="q-card" style="margin-bottom:14px;">
           <strong>${item.q[lang]}</strong>
           ${item.opts[lang].map((opt, oIdx) => `
@@ -716,7 +808,14 @@
           `).join("")}
         </div>
       `).join("");
+      updateBestTestLabels();
     }
+
+    document.querySelectorAll(".quiz-pick").forEach(card => card.addEventListener("click", () => {
+      activeTestId = card.dataset.quizId;
+      document.getElementById("quizResultText").textContent = "";
+      renderQuiz();
+    }));
 
     function applyTranslations() {
       document.documentElement.lang = lang;
@@ -760,6 +859,7 @@
         document.getElementById("cabinetRole").textContent = session.role;
         document.getElementById("cabinetInfo").textContent = `${session.name} • ${session.role}`;
       }
+      updateBestTestLabels();
     }
 
     document.getElementById("authForm").addEventListener("submit", async (e) => {
@@ -773,11 +873,11 @@
       localStorage.setItem("cg_session", JSON.stringify(session));
       closeAuthModal();
       renderAuthAndHeader();
-      setPage(isAdminUser(session) ? "admin" : "cabinet");
+      setPage("cabinet");
+      showToast(t("loggedIn"));
       try {
         await setDoc(doc(db, "users", emailToDocId(email)), payload, { merge: true });
         await writeAudit(email, "AUTH");
-        showToast(t("loggedIn"));
       } catch (err) { showToast(err?.code || err?.message); }
     });
 
@@ -808,17 +908,21 @@
     document.getElementById("quizForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!session) { showToast(t("needAuth")); openAuthModal(); return; }
+      const qs = TESTS[activeTestId] || TESTS.test1;
       const form = e.currentTarget;
       let correct = 0;
-      QUESTIONS.forEach((q, idx) => {
+      qs.forEach((q, idx) => {
         if (Number(form.querySelector(`input[name="q${idx}"]:checked`)?.value) === q.ans) correct++;
       });
-      const pct = Math.round((correct / QUESTIONS.length) * 100);
+      const pct = Math.round((correct / qs.length) * 100);
       const level = pct >= 80 ? "HIGH" : pct >= 50 ? "MID" : "LOW";
-      document.getElementById("quizResultText").textContent = `${correct}/${QUESTIONS.length} (${pct}%)`;
+      document.getElementById("quizResultText").textContent = `${activeTestId.toUpperCase()}: ${correct}/${qs.length} (${pct}%)`;
       try {
-        await addDoc(collection(db, "quiz_results"), { email: session.email, name: session.name, correct, total: QUESTIONS.length, pct, level, clientTime: Date.now() });
-        await writeAudit(session.email, `QUIZ:${pct}%`);
+        await addDoc(collection(db, "quiz_results"), {
+          email: session.email, name: session.name, testId: activeTestId,
+          correct, total: qs.length, pct, level, clientTime: Date.now()
+        });
+        await writeAudit(session.email, `QUIZ:${activeTestId}:${pct}%`);
         showToast(t("quizSaved"));
       } catch (err) { showToast(err?.code || err?.message); }
     });
@@ -837,8 +941,9 @@
       }).join("");
       const sortedRes = [...results].sort((a, b) => (b.clientTime || 0) - (a.clientTime || 0));
       document.getElementById("adminResultsBody").innerHTML = sortedRes.map(r =>
-        `<tr><td>${r.email}</td><td>${r.correct}/${r.total}</td><td>${r.pct}%</td><td><span class="badge">${r.level}</span></td></tr>`
+        `<tr><td>${r.email}</td><td>${(r.testId || "test1").toUpperCase()}</td><td>${r.correct}/${r.total}</td><td>${r.pct}%</td><td><span class="badge">${r.level}</span></td></tr>`
       ).join("");
+      updateBestTestLabels();
     }
 
     document.getElementById("adminUsersBody").addEventListener("click", async (e) => {
