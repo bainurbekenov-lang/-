@@ -1,199 +1,785 @@
-Beken Baynur, [09.02.2026 02:50]
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="kk" data-theme="dark">
 <head>
-   <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Для тебя, жаным</title>
-   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-   <style>
-       :root {
-           --bg: #0a0a0c;
-           --accent: #ff4d6d;
-           --glass: rgba(255, 255, 255, 0.05);
-           --border: rgba(255, 255, 255, 0.1);
-       }
- 
-       body {
-           margin: 0;
-           background: var(--bg);
-           color: white;
-           font-family: 'Montserrat', sans-serif;
-           overflow-x: hidden;
-       }
- 
-       /* Задний фон */
-       .bg-gradient {
-           position: fixed;
-           top: 0; left: 0; width: 100%; height: 100%;
-           background: radial-gradient(circle at 50% 20%, #1e1120 0%, #0a0a0c 80%);
-           z-index: -1;
-       }
- 
-       /* Контейнер */
-       .container {
-           max-width: 800px;
-           margin: 0 auto;
-           padding: 40px 20px 120px;
-           text-align: center;
-       }
- 
-       /* Сердце */
-       .heart {
-           font-size: clamp(50px, 10vw, 80px);
-           color: var(--accent);
-           animation: pulse 2.5s infinite;
-           filter: drop-shadow(0 0 15px var(--accent));
-           margin-bottom: 20px;
-       }
- 
-       @keyframes pulse {
-           0%, 100% { transform: scale(1); opacity: 0.6; }
-           50% { transform: scale(1.1); opacity: 1; }
-       }
- 
-       h1 { font-weight: 500; font-size: clamp(24px, 6vw, 36px); }
-       .desc { color: #aaa; font-weight: 300; line-height: 1.6; margin-bottom: 40px; }
- 
-       /* Сетка фото */
-       .gallery {
-           display: grid;
-           grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-           gap: 15px;
-           margin-top: 30px;
-       }
- 
-       .photo {
-           aspect-ratio: 1;
-           background: var(--glass);
-           border-radius: 15px;
-           overflow: hidden;
-           border: 1px solid var(--border);
-       }
- 
-       .photo img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; }
- 
-       /* Навигация */
-       .nav {
-           position: fixed;
-           bottom: 20px; left: 50%; transform: translateX(-50%);
-           width: 90%; max-width: 500px;
-           background: rgba(15, 15, 20, 0.9);
-           backdrop-filter: blur(15px);
-           border-radius: 25px;
-           display: flex; justify-content: space-around;
-           padding: 15px; border: 1px solid var(--border);
-           z-index: 1000;
-       }
- 
-       .nav-btn { color: #888; text-decoration: none; font-size: 12px; cursor: pointer; transition: 0.3s; }
-       .nav-btn:hover, .nav-btn.active { color: var(--accent); }
- 
-       /* Модальные окна */
-       .modal {
-           display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-           background: rgba(0,0,0,0.9); z-index: 2000;
-           justify-content: center; align-items: center; padding: 20px; box-sizing: border-box;
-       }
- 
-       .modal-content {
-           background: #151518; padding: 30px; border-radius: 20px;
-           border: 1px solid var(--border); max-width: 500px; width: 100%;
-           max-height: 80vh; overflow-y: auto; position: relative;
-       }
- 
-       .close { position: absolute; top: 15px; right: 15px; font-size: 24px; cursor: pointer; color: var(--accent); }
- 
-       /* Стили для 100 причин */
-       .reason-item {
-           text-align: left; padding: 10px 0; border-bottom: 1px solid var(--border);
-           font-size: 14px; font-weight: 300; color: #ddd;
-       }
- 
-       #m-btn { position: fixed; top: 20px; right: 20px; background: var(--glass); border: none; color: white; padding: 10px; border-radius: 50%; z-index: 1001; }
-   </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberGuard KZ</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg:#070b14; --surface:#0e1525; --surface-2:#151f36;
+      --text:#eef2ff; --muted:#94a3b8; --border:rgba(148,163,184,.2);
+      --accent:#38bdf8; --accent-2:#818cf8; --ok:#22c55e; --err:#ef4444;
+    }
+    [data-theme="light"] {
+      --bg:#f4f7fb; --surface:#ffffff; --surface-2:#eef2f7;
+      --text:#0f172a; --muted:#475569; --border:rgba(15,23,42,.14);
+      --accent:#0284c7; --accent-2:#4f46e5; --ok:#16a34a; --err:#dc2626;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh}
+    .container{max-width:1160px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:var(--surface);border-bottom:1px solid var(--border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;flex-wrap:wrap}
+    .brand{font-weight:800;font-size:1.1rem}
+    .nav-links,.actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+    .btn{border:1px solid var(--border);background:var(--surface-2);color:var(--text);padding:8px 13px;border-radius:10px;font-weight:600;font-size:.9rem;cursor:pointer}
+    .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border:none}
+    .btn.active{outline:2px solid var(--accent)}
+    .btn.danger{color:var(--err);border-color:var(--err)}
+    main{padding:26px 0 64px}
+    .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px}
+    .muted{color:var(--muted);font-size:.92rem}
+    .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.78rem;font-weight:700;background:var(--surface-2);color:var(--accent)}
+    .ok{color:var(--ok)} .err{color:var(--err)}
+    .hidden{display:none!important}
+    table{width:100%;border-collapse:collapse;font-size:.9rem}
+    th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left}
+    input,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-family:inherit}
+    .lang-select{width:auto;padding:7px 10px;font-weight:700;cursor:pointer}
+    .modal{position:fixed;inset:0;background:rgba(2,6,23,.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+    .modal-box{width:100%;max-width:440px}
+    .opt{display:flex;gap:10px;align-items:flex-start;padding:11px;border:1px solid var(--border);border-radius:10px;background:var(--surface);cursor:pointer}
+    .opt input{width:auto;margin-top:3px}
+    .toast{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--surface);border:1px solid var(--accent);padding:11px 15px;border-radius:12px;font-weight:600}
+    #qrBox{display:inline-flex;align-items:center;justify-content:center;background:#fff;border-radius:12px;padding:10px;min-width:220px;min-height:220px}
+    @media print{header,.no-print,.modal,.toast{display:none!important}}
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 </head>
 <body>
- 
-<div class="bg-gradient"></div>
-<button id="m-btn">🎵</button>
-<audio id="track" loop><source src="music.mp3" type="audio/mpeg"></audio>
- 
-<div class="container">
-   <div class="heart">❤</div>
-   <h1>Привет, <span>жаным</span></h1>
+  <header>
+    <div class="container nav">
+      <div class="brand">🛡️ CyberGuard KZ</div>
+      <nav class="nav-links" id="navLinks">
+        <button class="btn active" data-view="home" id="navHome">Басты</button>
+        <button class="btn" data-view="lessons" id="navLessons">Сабақтар (6)</button>
+        <button class="btn" data-view="tests" id="navTests">Тесттер (3)</button>
+        <button class="btn" data-view="admin" id="navAdmin">Админ панель</button>
+      </nav>
+      <div class="actions">
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="kk">KZ</option>
+          <option value="ru">RU</option>
+          <option value="en">EN</option>
+        </select>
+        <button class="btn" id="qrBtn">QR</button>
+        <button class="btn" id="themeBtn">☀️ / 🌙</button>
+        <button class="btn primary" id="authBtn">Кіру / Тіркелу</button>
+      </div>
+    </div>
+  </header>
 
-Beken Baynur, [09.02.2026 02:50]
-   <p class="desc">Я подготовил это для тебя, чтобы ты знала — даже когда я не рядом, я всегда думаю о тебе. Особенно сейчас, когда ты в колледже.</p>
-   
-   <div class="gallery">
-       <div class="photo"><img src="1.jpg"></div>
-       <div class="photo"><img src="2.jpg"></div>
-       <div class="photo"><img src="3.jpg"></div>
-       <div class="photo"><img src="4.jpg"></div>
-       <div class="photo"><img src="5.jpg"></div>
-       <div class="photo"><img src="6.jpg"></div>
-   </div>
-</div>
- 
-<nav class="nav">
-   <div class="nav-btn" onclick="window.scrollTo(0,0)">Главная</div>
-   <div class="nav-btn" onclick="openModal('letter-modal')">Письмо</div>
-   <div class="nav-btn" onclick="openModal('reasons-modal')">100 причин</div>
-</nav>
- 
-<div id="letter-modal" class="modal">
-   <div class="modal-content">
-       <span class="close" onclick="closeModal('letter-modal')">×</span>
-       <h2>Мое письмо</h2>
-       <p style="font-weight: 300; line-height: 1.8;">
-           Знаешь, бывают моменты, когда тишина вокруг становится слишком громкой, потому что в ней не хватает твоего голоса. <br><br>
-           Я создал это место для тебя, чтобы ты могла зайти сюда в любую минуту и почувствовать, что я рядом. Каждое фото здесь — это частичка тепла, которую я храню. <br><br>
-           <b>Люблю тебя.</b>
-       </p>
-   </div>
-</div>
- 
-<div id="reasons-modal" class="modal">
-   <div class="modal-content">
-       <span class="close" onclick="closeModal('reasons-modal')">×</span>
-       <h2>100 причин моей любви</h2>
-       <div id="reasons-list"></div>
-   </div>
-</div>
- 
-<script>
-   const track = document.getElementById('track');
-   document.body.onclick = () => { track.play(); }, { once: true };
- 
-   function openModal(id) { document.getElementById(id).style.display = 'flex'; }
-   function closeModal(id) { document.getElementById(id).style.display = 'none'; }
- 
-   // Генерация причин (можно заменить тексты)
-   const reasons = [
-       "Твоя улыбка освещает мой день",
-       "Твоя забота делает меня лучше",
-       "Твой смех — моя любимая мелодия",
-       "Как ты смотришь на меня",
-       "Твоя поддержка в трудные минуты",
-       "Твой стиль и вкус",
-       "Твоя доброта к миру",
-       "Как ты сопишь, когда спишь",
-       "Твой голос в трубке",
-       "Потому что ты — это ты"
-       // Добавь свои или оставь эти
-   ];
- 
-   const list = document.getElementById('reasons-list');
-   for (let i = 1; i <= 100; i++) {
-       const item = document.createElement('div');
-       item.className = 'reason-item';
-       const text = reasons[i-1] || "Причина №" + i + ": Ты делаешь мою жизнь особенной";
-       item.innerHTML = <b>${i}.</b> ${text};
-       list.appendChild(item);
-   }
-</script>
- 
+  <main class="container">
+    <section id="view-home">
+      <div class="card" style="padding:28px;margin-bottom:18px">
+        <span class="badge" id="heroBadge">ДИПЛОМДЫҚ ЖОБА</span>
+        <h1 style="font-size:1.9rem;margin:10px 0 6px" id="heroTitle">Киберқауіпсіздік және антифишинг платформасы</h1>
+        <p class="muted" id="heroDesc">6 сабақ, 3 тест, рөлдерді басқару (Super Admin / Admin / User), аудит-лог және сертификат.</p>
+        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+          <button class="btn primary" id="goLessonsBtn">Сабақты бастау</button>
+          <button class="btn" id="goTestsBtn">Тестке өту</button>
+          <button class="btn" id="goQrBtn">Презентация QR</button>
+        </div>
+      </div>
+      <div class="grid" id="homeStats"></div>
+      <div id="certBox" style="margin-top:18px"></div>
+    </section>
+    <section id="view-lessons" class="hidden"></section>
+    <section id="view-tests" class="hidden"></section>
+    <section id="view-admin" class="hidden"></section>
+  </main>
+
+  <div class="modal hidden" id="authModal">
+    <div class="card modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 id="authModalTitle">Кіру / Тіркелу</h3>
+        <button class="btn" id="closeAuthBtn">✕</button>
+      </div>
+      <form id="authForm" style="display:flex;flex-direction:column;gap:10px">
+        <input type="text" id="authName" placeholder="Аты-жөні" required />
+        <input type="email" id="authEmail" placeholder="Email" required />
+        <button class="btn primary" type="submit" id="authSubmitBtn">Жалғастыру</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="qrModal">
+    <div class="card modal-box" style="text-align:center">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 id="qrModalTitle">Презентация QR</h3>
+        <button class="btn" id="closeQrBtn">✕</button>
+      </div>
+      <div id="qrBox"></div>
+      <div class="muted" id="qrText" style="margin-top:10px;word-break:break-all"></div>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap">
+        <button class="btn" id="copyQrUrlBtn">URL көшіру</button>
+        <button class="btn primary" id="downloadQrBtn">PNG жүктеу</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPER_ADMIN_EMAIL = 'bainurbekenov@gmail.com';
+
+    const I18N = {
+      kk: {
+        navHome:'Басты', navLessons:'Сабақтар (6)', navTests:'Тесттер (3)', navAdmin:'Админ панель',
+        heroBadge:'ДИПЛОМДЫҚ ЖОБА',
+        heroTitle:'Киберқауіпсіздік және антифишинг платформасы',
+        heroDesc:'6 сабақ, 3 тест, рөлдерді басқару (Super Admin / Admin / User), аудит-лог және сертификат.',
+        goLessons:'Сабақты бастау', goTests:'Тестке өту', goQr:'Презентация QR',
+        statLessons:'Сабақтар', statTests:'Тесттер', statRole:'Рөл',
+        authTitle:'Кіру / Тіркелу', namePlaceholder:'Аты-жөні', continueBtn:'Жалғастыру',
+        qrTitle:'Презентация QR', copyUrl:'URL көшіру', downloadQr:'PNG жүктеу', copied:'Сілтеме көшірілді',
+        doneBtn:'Аяқталды деп белгілеу', undoneBtn:'Белгіні алу',
+        checkBtn:'Тексеру', resultToast:'Нәтиже:',
+        adminDenied:'Қолжетімсіз', adminDeniedDesc:'Admin рөлі қажет.',
+        adminTitle:'Рөлдерді басқару', colName:'Аты', colEmail:'Email', colRole:'Рөл', colStatus:'Күйі', colAction:'Әрекет',
+        active:'Белсенді', blocked:'Бұғат', protected:'Қорғалған',
+        giveAdmin:'Админ беру', removeAdmin:'Админді алу', block:'Бұғаттау', unblock:'Ашу',
+        auditTitle:'Audit Log', colTime:'Уақыт', colWho:'Кім', colAct:'Әрекет',
+        certBadge:'СЕРТИФИКАТ', certDesc:'CyberGuard KZ курсын аяқтады.', printBtn:'Басып шығару',
+        certLocked:'Сертификат үшін 6 сабақ + 3 тест (≥67%) қажет.',
+        loggedIn:'Кірдіңіз', roleChanged:'Рөл өзгерді',
+        guestName:'Қонақ', guestRole:'guest'
+      },
+      ru: {
+        navHome:'Главная', navLessons:'Уроки (6)', navTests:'Тесты (3)', navAdmin:'Админ панель',
+        heroBadge:'ДИПЛОМНЫЙ ПРОЕКТ',
+        heroTitle:'Платформа кибербезопасности и антифишинга',
+        heroDesc:'6 уроков, 3 теста, управление ролями (Super Admin / Admin / User), аудит-лог и сертификат.',
+        goLessons:'Начать обучение', goTests:'Перейти к тестам', goQr:'QR для презентации',
+        statLessons:'Уроки', statTests:'Тесты', statRole:'Роль',
+        authTitle:'Вход / Регистрация', namePlaceholder:'Имя и фамилия', continueBtn:'Продолжить',
+        qrTitle:'QR для презентации', copyUrl:'Копировать URL', downloadQr:'Скачать PNG', copied:'Ссылка скопирована',
+        doneBtn:'Отметить пройденным', undoneBtn:'Снять отметку',
+        checkBtn:'Проверить', resultToast:'Результат:',
+        adminDenied:'Доступ закрыт', adminDeniedDesc:'Требуется роль Admin.',
+        adminTitle:'Управление ролями', colName:'Имя', colEmail:'Email', colRole:'Роль', colStatus:'Статус', colAction:'Действие',
+        active:'Активен', blocked:'Заблокирован', protected:'Защищён',
+        giveAdmin:'Дать админку', removeAdmin:'Снять админку', block:'Заблокировать', unblock:'Разблокировать',
+        auditTitle:'Журнал аудита (Audit Log)', colTime:'Время', colWho:'Кто', colAct:'Действие',
+        certBadge:'СЕРТИФИКАТ', certDesc:'Успешно завершил(а) курс CyberGuard KZ.', printBtn:'Распечатать',
+        certLocked:'Для сертификата нужно пройти 6 уроков и 3 теста (≥67%).',
+        loggedIn:'Вы вошли', roleChanged:'Роль изменена',
+        guestName:'Гость', guestRole:'guest'
+      },
+      en: {
+        navHome:'Home', navLessons:'Lessons (6)', navTests:'Tests (3)', navAdmin:'Admin Panel',
+        heroBadge:'DIPLOMA PROJECT',
+        heroTitle:'Cybersecurity & Anti-Phishing Platform',
+        heroDesc:'6 lessons, 3 tests, role-based access control (Super Admin / Admin / User), audit log, and certificate.',
+        goLessons:'Start Lessons', goTests:'Go to Tests', goQr:'Presentation QR',
+        statLessons:'Lessons', statTests:'Tests', statRole:'Role',
+        authTitle:'Sign In / Sign Up', namePlaceholder:'Full name', continueBtn:'Continue',
+        qrTitle:'Presentation QR', copyUrl:'Copy URL', downloadQr:'Download PNG', copied:'Link copied',
+        doneBtn:'Mark as Completed', undoneBtn:'Unmark',
+        checkBtn:'Submit & Check', resultToast:'Score:',
+        adminDenied:'Access Denied', adminDeniedDesc:'Admin role required.',
+        adminTitle:'Role Management', colName:'Name', colEmail:'Email', colRole:'Role', colStatus:'Status', colAction:'Action',
+        active:'Active', blocked:'Blocked', protected:'Protected',
+        giveAdmin:'Make Admin', removeAdmin:'Revoke Admin', block:'Block', unblock:'Unblock',
+        auditTitle:'Audit Log', colTime:'Time', colWho:'Actor', colAct:'Action',
+        certBadge:'CERTIFICATE', certDesc:'Successfully completed the CyberGuard KZ course.', printBtn:'Print / PDF',
+        certLocked:'Complete all 6 lessons and pass 3 tests (≥67%) to unlock your certificate.',
+        loggedIn:'Signed in', roleChanged:'Role updated',
+        guestName:'Guest', guestRole:'guest'
+      }
+    };
+
+    const LESSONS = [
+      {
+        id:'l1', num:'01', dur:'7–10 min',
+        title:{
+          kk:'Фишинг негіздері және жалған хаттарды тану',
+          ru:'Основы фишинга и распознавание поддельных писем',
+          en:'Phishing Basics & Spotting Fake Emails'
+        },
+        sum:{
+          kk:'Шабуылдаушылар пайдаланушының абыржуын, сенімін немесе әуестігін пайдаланып, логин, құпия сөз, SMS-код немесе карта деректерін иемденуге тырысады.',
+          ru:'Злоумышленники используют спешку, доверие или любопытство пользователя, чтобы получить логин, пароль, SMS-код или данные карты.',
+          en:'Attackers exploit urgency, trust, or curiosity to steal credentials, one-time codes, or payment card details.'
+        },
+        pts:{
+          kk:[
+            'Жіберушінің көрінетін атына емес, нақты пошта/домен адресіне қара (мысалы, security@bank-alerts-kz.xyz).',
+            '«Аккаунт 1 сағатта өшіріледі», «сыйлық келді», «шұғыл төлем» сияқты жасанды қысым — фишингтің ең жиі белгісі.',
+            'Ресми бетке хаттағы батырмамен емес, браузердегі бетбелгі немесе қолмен терілген мекенжай арқылы кір.',
+            'Тіркелген .html, .zip, .iso файлдарды ашпас бұрын мақсатын және жіберушіні нақтыла.'
+          ],
+          ru:[
+            'Смотрите не на отображаемое имя, а на реальный адрес отправителя и домен.',
+            'Искусственная срочность («аккаунт заблокируют через час», «выплата») — частый признак фишинга.',
+            'В личный кабинет заходите через закладки или введя адрес вручную, а не по кнопке из письма.',
+            'Не запускайте вложения (.html, .zip, .iso) от незнакомцев без проверки контекста.'
+          ],
+          en:[
+            'Inspect the actual sender address and domain rather than the display name.',
+            'Manufactured urgency (“account suspended in 1 hour”) is a classic phishing signal.',
+            'Open portals via bookmarks or typed URLs instead of embedded email buttons.',
+            'Avoid opening unexpected attachments (.html, .zip, .iso) without verifying intent.'
+          ]
+        },
+        example:{
+          kk:'Мысал: «Банк қауіпсіздігі» атынан келген хатта сілтеме астында басқа домен тұрса, бұл — клондалған авторизация беті.',
+          ru:'Пример: письмо от «службы безопасности» ведёт на домен-клон с формой входа — так крадут сессии и пароли.',
+          en:'Example: a “security alert” email linking to a lookalike login portal harvesting credentials.'
+        },
+        tip:{
+          kk:'Чек-лист: доменді тексер → асықпа → екінші арнамен раста.',
+          ru:'Чек-лист: проверьте домен → не спешите → подтвердите по другому каналу.',
+          en:'Checklist: check domain → slow down → verify out-of-band.'
+        }
+      },
+      {
+        id:'l2', num:'02', dur:'8–11 min',
+        title:{
+          kk:'URL құрылымы, қосалқы домендер және Homograph шабуылдары',
+          ru:'Структура URL, поддомены и гомографические атаки',
+          en:'URL Structure, Subdomains & Homograph Attacks'
+        },
+        sum:{
+          kk:'Көптеген пайдаланушы сілтеменің басына қарап қателеседі. Шын мәнінде иесін анықтау үшін негізгі домен мен жолды дұрыс оқу керек.',
+          ru:'Пользователи часто смотрят на начало ссылки. Чтобы понять владельца ресурса, важно правильно читать корневой домен.',
+          en:'Users often misread the start of a URL. Identifying the real owner requires parsing the registrable domain.'
+        },
+        pts:{
+          kk:[
+            'HTTPS және құлып белгісі сайттың «заңды» екенін білдірмейді — тегін SSL сертификатты фишерлер де алады.',
+            'https://login.gov.kz.auth-check.site мекенжайында негізгі домен — auth-check.site, ал алдындағысы — қосалқы домен.',
+            'Homograph (IDN) шабуылында латын және кириллица әріптері визуалды ұқсастық үшін алмастырылады.',
+            'Сілтемені баспас бұрын курсорды апар немесе қауіпсіз URL-тексеруші/DNS арқылы қара.'
+          ],
+          ru:[
+            'HTTPS и замок означают лишь шифрование канала — фишеры тоже получают бесплатные сертификаты.',
+            'В адресе login.gov.kz.auth-check.site главный домен — auth-check.site.',
+            'В IDN/homograph-атаках символы похожих алфавитов маскируют поддельный бренд.',
+            'Наводите курсор на ссылку до клика и проверяйте домен перед вводом данных.'
+          ],
+          en:[
+            'HTTPS only encrypts transport; attackers routinely obtain TLS certificates too.',
+            'In login.gov.kz.auth-check.site, the actual domain is auth-check.site.',
+            'Homograph attacks substitute visually similar characters across scripts to spoof brands.',
+            'Hover over links first and verify the domain before entering credentials.'
+          ]
+        },
+        example:{
+          kk:'Мысал: «@» белгісі бар URL-де браузер @-ға дейінгі бөлікті логин ретінде оқып, @-дан кейінгі сайтқа апарады.',
+          ru:'Пример: в URL со знаком «@» часть до него может выглядеть как бренд, а реальный сайт идёт после «@».',
+          en:'Example: URLs containing “@” can visually front-load a brand name before the real host.'
+        },
+        tip:{
+          kk:'Чек-лист: соңғы нүктеден кейінгі доменді тап → Punycode (xn--) болса күдіктен.',
+          ru:'Чек-лист: найдите корневой домен → при punycode (xn--) будьте осторожны.',
+          en:'Checklist: locate the root domain → scrutinize punycode (xn--).'
+        }
+      },
+      {
+        id:'l3', num:'03', dur:'9–12 min',
+        title:{
+          kk:'Құпия сөз гигиенасы, 2FA және Passkeys / FIDO2',
+          ru:'Гигиена паролей, 2FA и Passkeys / FIDO2',
+          en:'Password Hygiene, 2FA & Passkeys / FIDO2'
+        },
+        sum:{
+          kk:'Бір құпия сөзді бірнеше жерде қолдану — ең кең таралған тәуекел. Көпфакторлы қорғаныс бұзылған парольдің өзін жеткіліксіз етеді.',
+          ru:'Повторное использование паролей — главный риск. Многофакторная защита снижает ценность украденного пароля.',
+          en:'Password reuse amplifies every breach. Strong MFA ensures a leaked password is not enough.'
+        },
+        pts:{
+          kk:[
+            'Әр маңызды аккаунтқа (пошта, банк, бұлт, Git/сервер) бөлек ұзын құпия сөз немесе фраза қолдан.',
+            'SMS-код SIM-swap немесе SS7 шабуылдарына осал; мүмкіндігінше Authenticator (TOTP) немесе Passkeys таңда.',
+            'Passkeys (FIDO2/WebAuthn) доменге криптографиялық байланғандықтан, клон-сайтта код өтпейді.',
+            'Резервтік кодтарды бөлек қауіпсіз жерде сақта және күдікті 2FA сұрауын бірден қабылдама.'
+          ],
+          ru:[
+            'Для почты, банков и рабочих сервисов используйте уникальные длинные пароли или пассфразы.',
+            'SMS уязвимы к перехвату и SIM-swap; предпочтительнее TOTP-приложения или Passkeys.',
+            'Passkeys привязаны к домену криптографически и не передаются на фишинговые сайты.',
+            'Храните резервные коды отдельно и отклоняйте неожиданные push-запросы 2FA.'
+          ],
+          en:[
+            'Use unique long passwords or passphrases for email, banking, and work accounts.',
+            'SMS codes are weaker against SIM-swap; prefer authenticator apps (TOTP) or Passkeys.',
+            'Passkeys are origin-bound and resist real-time phishing proxies.',
+            'Store backup codes safely and reject unexpected 2FA push prompts.'
+          ]
+        },
+        example:{
+          kk:'Мысал: ескі форум базасы ағып кетсе, шабуылдаушылар сол email+пароль жұбын пошта мен банктен автоматты тексереді.',
+          ru:'Пример: утечка старого форума сразу проверяется скриптами на почте и других сервисах (credential stuffing).',
+          en:'Example: credential stuffing automatically replays leaked forum credentials against email and banking portals.'
+        },
+        tip:{
+          kk:'Чек-лист: пароль менеджері → Passkeys/TOTP → бөтен сеанстарды тексеру.',
+          ru:'Чек-лист: менеджер паролей → Passkeys/TOTP → проверка активных сеансов.',
+          en:'Checklist: password manager → Passkeys/TOTP → audit active sessions.'
+        }
+      },
+      {
+        id:'l4', num:'04', dur:'8–11 min',
+        title:{
+          kk:'Әлеуметтік инженерия, QR-квишинг және Deepfake',
+          ru:'Социальная инженерия, QR-квишинг и Deepfake',
+          en:'Social Engineering, Quishing & Deepfakes'
+        },
+        sum:{
+          kk:'Техникалық сүзгілерден өтетін шабуылдар адам психологиясына бағытталады: беделге сүйену, қорқыту немесе жалған көмек көрсету.',
+          ru:'Атаки, обходящие фильтры, опираются на психологию: авторитет, страх, выгоду или поддельный голос.',
+          en:'Bypasses often target human trust using authority, fear, incentives, or synthetic media.'
+        },
+        pts:{
+          kk:[
+            'Басшылық немесе бухгалтерия атынан келген шұғыл аударым/құжат сұрауын міндетті түрде екінші арнамен раста.',
+            'QR-квишинг (quishing) кезінде QR-код жалған төлем немесе логин бетіне апарады; алдын ала адресті қара.',
+            'Deepfake дауыс пен бейне сенімді көрінуі мүмкін — тек өзгертуге болатын құпия сөз/келісім арқылы тексер.',
+            'Жария Wi-Fi желісінде маңызды операцияларды VPN-сіз немесе күдікті порталдар арқылы жасама.'
+          ],
+          ru:[
+            'Запросы на перевод или смену реквизитов от «руководства» подтверждайте по отдельному каналу.',
+            'При QR-квишинге код ведёт на фишинговую форму — проверяйте итоговый URL до ввода данных.',
+            'Голосовые и видео-дипфейки обходят привычное узнавание — используйте контрольные вопросы.',
+            'Избегайте критичных действий в открытых сетях без надёжной защиты.'
+          ],
+          en:[
+            'Verify urgent payment or bank-detail changes from executives via an out-of-band channel.',
+            'Quishing hides malicious URLs inside QR codes — always inspect the destination before signing in.',
+            'Audio/video deepfakes can mimic voices — use verification protocols and shared secrets.',
+            'Avoid sensitive transactions on untrusted networks without proper safeguards.'
+          ]
+        },
+        example:{
+          kk:'Мысал: постердегі QR-кодтың үстіне жапсырылған жалған стикер қолданушыны төлем клонына түсіреді.',
+          ru:'Пример: наклейка поверх QR-кода на оплате перенаправляет на фейковую страницу.',
+          en:'Example: a sticker placed over a legitimate payment QR code redirecting users to a spoofed checkout.'
+        },
+        tip:{
+          kk:'Чек-лист: рөлді күмәнмен қара → сілтемені/QR-ді тексер → екінші арнамен раста.',
+          ru:'Чек-лист: сомневайтесь в срочности → проверьте URL/QR → подтвердите иначе.',
+          en:'Checklist: question urgency → verify URL/QR → confirm via second channel.'
+        }
+      },
+      {
+        id:'l5', num:'05', dur:'10–12 min',
+        title:{
+          kk:'Инцидентке жауап беру: алғашқы 15 минуттағы хаттама',
+          ru:'Реагирование на инцидент: протокол первых 15 минут',
+          en:'Incident Response: First 15-Minute Playbook'
+        },
+        sum:{
+          kk:'Қателік болған жағдайда үрейленбей, дәлелдерді сақтап, қолжетімділікті тез жабу зиянды бірнеше есе азайтады.',
+          ru:'При инциденте важно быстро отозвать доступы и сохранить следы атаки, не уничтожая улики.',
+          en:'Fast containment and evidence preservation dramatically reduce impact after a security event.'
+        },
+        pts:{
+          kk:[
+            '1–3 мин: күдікті қойындыны жап, құпия сөзді дереу ауыстыр және барлық белсенді сеанстарды өшір.',
+            '4–8 мин: поштадағы авто-форвардинг ережелері мен рұқсат берілген OAuth-қосымшаларды тексер.',
+            '9–12 мин: хат тақырыбын, уақытын, сілтемені және скриншотты сақта (дәлел ретінде өшірме).',
+            '13–15 мин: қауіпсіздік бөліміне/әкімшіге хабарла; банк картасы енгізілген болса, дереу бұғатта.'
+          ],
+          ru:[
+            '1–3 мин: закройте вкладку, смените пароль и завершите активные сеансы.',
+            '4–8 мин: проверьте правила пересылки почты и подключённые приложения.',
+            '9–12 мин: сохраните заголовки письма, ссылки и скриншоты.',
+            '13–15 мин: сообщите администратору/SOC, при утечке карты — заблокируйте её.'
+          ],
+          en:[
+            'Min 1–3: close the tab, rotate passwords, and revoke active sessions/tokens.',
+            'Min 4–8: check email forwarding rules and third-party OAuth permissions.',
+            'Min 9–12: preserve headers, URLs, timestamps, and screenshots.',
+            'Min 13–15: notify security/admin and freeze payment cards if exposed.'
+          ]
+        },
+        example:{
+          kk:'Мысал: шабуылдаушы парольді ауыстырған соң да поштада «барлық хатты бөтен адресқа бағыттау» ережесін қалдырып кетуі мүмкін.',
+          ru:'Пример: после смены пароля атакующий часто оставляет скрытое правило пересылки писем.',
+          en:'Example: attackers often leave hidden mailbox forwarding rules intact even after a password reset.'
+        },
+        tip:{
+          kk:'Чек-лист: сеансты жап → ережені тексер → дәлелді сақта → хабарла.',
+          ru:'Чек-лист: отзыв сеансов → правила почты → фиксация улик → отчёт.',
+          en:'Checklist: revoke sessions → check rules → preserve evidence → report.'
+        }
+      },
+      {
+        id:'l6', num:'06', dur:'9–12 min',
+        title:{
+          kk:'RBAC, Zero Trust және Audit Log сәулеті',
+          ru:'Архитектура RBAC, Zero Trust и Audit Log',
+          en:'RBAC, Zero Trust & Audit Log Architecture'
+        },
+        sum:{
+          kk:'Жүйе қауіпсіздігі тек интерфейске емес, рөлдердің аражігін ажыратуға және әр әрекеттің ізін қалдыруға негізделеді.',
+          ru:'Надёжность системы опирается на разграничение ролей и прозрачный журнал всех критичных действий.',
+          en:'System accountability relies on strict role boundaries and immutable audit trails.'
+        },
+        pts:{
+          kk:[
+            'RBAC рөлдерді бөледі: User (оқу/тест), Admin (модерация), Super Admin (басқару және қорғау).',
+            'Zero Trust («ешкімге әдепкі бойынша сенбе») әр сұраныс пен рөлді тексеруді талап етеді.',
+            'Super Admin-ді қорғау жүйенің басқарусыз қалуына жол бермейді.',
+            'Audit Log-та кім, қашан, қандай рөлді өзгерткені немесе бұғаттағаны тіркеліп тұруы тиіс.'
+          ],
+          ru:[
+            'RBAC разделяет права: User (обучение/тесты), Admin (модерация), Super Admin (управление и защита).',
+            'Zero Trust требует явной проверки прав и статуса аккаунта.',
+            'Защита Super Admin предотвращает случайную или злонамеренную потерю управления.',
+            'Audit Log фиксирует субъект, время и действие для разбора инцидентов.'
+          ],
+          en:[
+            'RBAC separates User (learning/tests), Admin (moderation), and Super Admin (governance/protection).',
+            'Zero Trust enforces explicit permission and account-status checks.',
+            'Protecting Super Admin prevents accidental or malicious lockout.',
+            'Audit Logs record who did what and when for compliance and forensics.'
+          ]
+        },
+        example:{
+          kk:'Мысал: қорғау кезінде комиссияға User-дің админ панельге кіре алмайтынын, ал Super Admin рөл бергенде логта жазылатынын көрсет.',
+          ru:'Пример: на защите покажите закрытый доступ для User и запись смены роли в Audit Log.',
+          en:'Example: during defense, demonstrate User lockout from Admin and live Audit Log entries on role changes.'
+        },
+        tip:{
+          kk:'Чек-лист: рөлді шекте → Super Admin-ді қорға → әр өзгерісті логта.',
+          ru:'Чек-лист: ограничьте права → защитите Super Admin → логируйте события.',
+          en:'Checklist: scope roles → protect Super Admin → log every mutation.'
+        }
+      }
+    ];
+
+    const TESTS = [
+      { id:'t1', pass:67, title:{kk:'Тест 1: Антифишинг', ru:'Тест 1: Антифишинг', en:'Test 1: Anti-Phishing'}, qs:[
+        { q:{kk:'Қай сілтеме күдікті?', ru:'Какая ссылка подозрительна?', en:'Which link is suspicious?'},
+          opts:{kk:['https://gov.kz','https://egov-verify.xyz/login','https://egov.kz'], ru:['https://gov.kz','https://egov-verify.xyz/login','https://egov.kz'], en:['https://gov.kz','https://egov-verify.xyz/login','https://egov.kz']},
+          a:1, why:{kk:'Домен жалған.', ru:'Поддельный домен.', en:'Fake domain.'} },
+        { q:{kk:'Шұғыл хат келсе не істейсің?', ru:'Что делать при срочном письме?', en:'What should you do with an urgent email?'},
+          opts:{kk:['Батырманы басу','Ресми сайттан тексеру','Пароль жазу'], ru:['Нажать кнопку','Проверить на официальном сайте','Отправить пароль'], en:['Click the button','Check the official site','Reply with password']},
+          a:1, why:{kk:'Тексеру қажет.', ru:'Нужно проверить.', en:'Always verify independently.'} },
+        { q:{kk:'HTTPS нені білдіреді?', ru:'Что означает HTTPS?', en:'What does HTTPS mean?'},
+          opts:{kk:['100% қауіпсіз','Шифрланған байланыс','Антивирус бар'], ru:['100% безопасно','Зашифрованное соединение','Есть антивирус'], en:['100% safe','Encrypted connection','Antivirus included']},
+          a:1, why:{kk:'SSL фишерде де болады.', ru:'SSL есть и у фишеров.', en:'Phishers also use SSL.'} }
+      ]},
+      { id:'t2', pass:67, title:{kk:'Тест 2: 2FA және әлеуметтік инженерия', ru:'Тест 2: 2FA и соц. инженерия', en:'Test 2: 2FA & Social Engineering'}, qs:[
+        { q:{kk:'Ең берік қорғау?', ru:'Самая надёжная защита?', en:'Strongest protection?'},
+          opts:{kk:['Passkeys','PIN 1234','Қайталанған пароль'], ru:['Passkeys','PIN 1234','Повторный пароль'], en:['Passkeys','PIN 1234','Reused password']},
+          a:0, why:{kk:'Доменге байланған.', ru:'Привязан к домену.', en:'Bound to the real domain.'} },
+        { q:{kk:'Ақша сұраған хабарламаға жауап?', ru:'Если просят деньги в мессенджере?', en:'Message asks for money urgently?'},
+          opts:{kk:['Аудару','Қоңыраумен растау','CVV жіберу'], ru:['Перевести','Подтвердить звонком','Отправить CVV'], en:['Transfer now','Verify by call','Send CVV']},
+          a:1, why:{kk:'Екінші арна керек.', ru:'Нужен второй канал.', en:'Use a second channel.'} },
+        { q:{kk:'Пароль менеджері не үшін?', ru:'Зачем нужен менеджер паролей?', en:'Why use a password manager?'},
+          opts:{kk:['Жылдамдық','Бірегей парольдер','Кэш тазалау'], ru:['Скорость','Уникальные пароли','Очистка кэша'], en:['Speed','Unique passwords','Clear cache']},
+          a:1, why:{kk:'Ағып кетуді азайтады.', ru:'Снижает риск утечки.', en:'Reduces breach impact.'} }
+      ]},
+      { id:'t3', pass:67, title:{kk:'Тест 3: Инцидент және RBAC', ru:'Тест 3: Инциденты и RBAC', en:'Test 3: Incidents & RBAC'}, qs:[
+        { q:{kk:'Бұзылған аккаунтта алғашқы қадам?', ru:'Первый шаг при взломе?', en:'First step after compromise?'},
+          opts:{kk:['Күту','Пароль мен сеанс жабу','Хат тарату'], ru:['Ждать','Сменить пароль и закрыть сеансы','Разослать письмо'], en:['Wait','Reset password & kill sessions','Forward email']},
+          a:1, why:{kk:'Қолжетімділікті жабу.', ru:'Закрыть доступ.', en:'Cut off access immediately.'} },
+        { q:{kk:'Least Privilege деген не?', ru:'Что такое Least Privilege?', en:'What is Least Privilege?'},
+          opts:{kk:['Бәріне админ','Тек қажетті рөл','Лог өшіру'], ru:['Всем админку','Только нужная роль','Удаление логов'], en:['Admin for all','Minimum needed role','Delete logs']},
+          a:1, why:{kk:'Артық құқық бермеу.', ru:'Не давать лишних прав.', en:'Avoid excess permissions.'} },
+        { q:{kk:'Audit Log нені жазады?', ru:'Что пишет Audit Log?', en:'What does Audit Log record?'},
+          opts:{kk:['Түс ауысу','Рөл/бұғат/тест','Экран'], ru:['Смену темы','Роли/блокировки/тесты','Размер экрана'], en:['Theme color','Roles/blocks/tests','Screen size']},
+          a:1, why:{kk:'Аудит үшін.', ru:'Для аудита.', en:'For accountability.'} }
+      ]}
+    ];
+
+    const state = {
+      lang: 'kk',
+      done: [], activeLesson: 'l1', activeTest: 't1',
+      answers: {}, scores: {},
+      user: null,
+      users: [],
+      logs: [{ t:'System', who:'system', act:'Platform started' }]
+    };
+
+    const tr = (k) => I18N[state.lang][k] || k;
+    const toast = (m) => {
+      const d = document.createElement('div'); d.className='toast'; d.textContent=m;
+      document.body.appendChild(d); setTimeout(()=>d.remove(),2400);
+    };
+    const log = (act) => state.logs.unshift({ t:new Date().toLocaleTimeString(), who:state.user?.email || 'guest', act });
+    const canAdmin = () => Boolean(state.user && !state.user.blocked && (state.user.role==='super_admin' || state.user.role==='admin'));
+
+    function applyLang() {
+      document.documentElement.lang = state.lang;
+      document.getElementById('navHome').textContent = tr('navHome');
+      document.getElementById('navLessons').textContent = tr('navLessons');
+      document.getElementById('navTests').textContent = tr('navTests');
+      document.getElementById('navAdmin').textContent = tr('navAdmin');
+      document.getElementById('heroBadge').textContent = tr('heroBadge');
+      document.getElementById('heroTitle').textContent = tr('heroTitle');
+      document.getElementById('heroDesc').textContent = tr('heroDesc');
+      document.getElementById('goLessonsBtn').textContent = tr('goLessons');
+      document.getElementById('goTestsBtn').textContent = tr('goTests');
+      document.getElementById('goQrBtn').textContent = tr('goQr');
+      document.getElementById('authModalTitle').textContent = tr('authTitle');
+      document.getElementById('authName').placeholder = tr('namePlaceholder');
+      document.getElementById('authSubmitBtn').textContent = tr('continueBtn');
+      document.getElementById('qrModalTitle').textContent = tr('qrTitle');
+      document.getElementById('copyQrUrlBtn').textContent = tr('copyUrl');
+      document.getElementById('downloadQrBtn').textContent = tr('downloadQr');
+      syncAuth(); renderLessons(); renderTests(); renderAdmin(); renderCert();
+    }
+
+    function switchView(v) {
+      document.querySelectorAll('main > section').forEach(s => s.classList.toggle('hidden', s.id !== 'view-'+v));
+      document.querySelectorAll('#navLinks .btn').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+      if (v==='home') { renderHome(); renderCert(); }
+      if (v==='lessons') renderLessons();
+      if (v==='tests') renderTests();
+      if (v==='admin') renderAdmin();
+    }
+
+    function renderQr() {
+      const box = document.getElementById('qrBox');
+      const url = window.location.href;
+      document.getElementById('qrText').textContent = url;
+      box.innerHTML = '';
+
+      if (window.QRCode) {
+        new QRCode(box, {
+          text: url,
+          width: 200,
+          height: 200,
+          colorDark: '#0f172a',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+        return;
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 200;
+      canvas.height = 200;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, 200, 200);
+      ctx.fillStyle = '#0f172a';
+      for (let y = 0; y < 20; y++) {
+        for (let x = 0; x < 20; x++) {
+          const code = url.charCodeAt((y * 20 + x) % url.length) + x * 7 + y * 13;
+          if (code % 3 === 0) ctx.fillRect(10 + x * 9, 10 + y * 9, 8, 8);
+        }
+      }
+      box.appendChild(canvas);
+    }
+
+    function downloadQrPng() {
+      const box = document.getElementById('qrBox');
+      const img = box.querySelector('img');
+      const canvas = box.querySelector('canvas');
+      const link = document.createElement('a');
+      link.download = 'cyberguard-kz-qr.png';
+      if (img && img.src) {
+        link.href = img.src;
+      } else if (canvas) {
+        link.href = canvas.toDataURL('image/png');
+      } else {
+        return;
+      }
+      link.click();
+    }
+
+    function renderHome() {
+      const pct = Math.round(state.done.length / LESSONS.length * 100);
+      const passed = TESTS.filter(t => (state.scores[t.id]?.pct ?? 0) >= t.pass).length;
+      const role = state.user ? (state.user.blocked ? 'BLOCKED' : state.user.role) : tr('guestRole');
+      document.getElementById('homeStats').innerHTML = `
+        <div class="card"><div class="muted">${tr('statLessons')}</div><div style="font-size:1.8rem;font-weight:800">${state.done.length}/${LESSONS.length} (${pct}%)</div></div>
+        <div class="card"><div class="muted">${tr('statTests')}</div><div style="font-size:1.8rem;font-weight:800">${passed}/${TESTS.length}</div></div>
+        <div class="card"><div class="muted">${tr('statRole')}</div><div style="font-size:1.8rem;font-weight:800">${role}</div></div>
+      `;
+    }
+
+    function renderLessons() {
+      const cur = LESSONS.find(l => l.id === state.activeLesson) || LESSONS[0];
+      const isDone = state.done.includes(cur.id);
+      const L = state.lang;
+      document.getElementById('view-lessons').innerHTML = `
+        <div class="grid" style="grid-template-columns:minmax(240px,320px) 1fr;align-items:start">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            ${LESSONS.map(l => `
+              <button class="card lesson-item" data-id="${l.id}" style="text-align:left;cursor:pointer;border-color:${l.id===cur.id?'var(--accent)':'var(--border)'}">
+                <span class="badge">${l.num}</span> ${state.done.includes(l.id)?'<span class="ok">✓</span>':''}
+                <div style="font-weight:700;margin-top:6px">${l.title[L]}</div>
+              </button>
+            `).join('')}
+          </div>
+          <div class="card">
+            <span class="badge">${cur.num} • ${cur.dur}</span>
+            <h2 style="margin:10px 0 6px">${cur.title[L]}</h2>
+            <p class="muted" style="margin-bottom:14px">${cur.sum[L]}</p>
+            <ul style="padding-left:20px;margin-bottom:16px;display:flex;flex-direction:column;gap:8px">${cur.pts[L].map(p=>`<li>${p}</li>`).join('')}</ul>
+            <div class="card" style="background:var(--surface-2);margin-bottom:16px">
+              <div class="muted">${cur.example[L]}</div>
+              <div style="margin-top:8px;font-weight:700;color:var(--accent)">${cur.tip[L]}</div>
+            </div>
+            <button class="btn ${isDone?'':'primary'}" id="toggleDoneBtn">${isDone?tr('undoneBtn'):tr('doneBtn')}</button>
+          </div>
+        </div>
+      `;
+      document.querySelectorAll('.lesson-item').forEach(b => b.addEventListener('click', () => { state.activeLesson=b.dataset.id; renderLessons(); }));
+      document.getElementById('toggleDoneBtn').addEventListener('click', () => {
+        state.done = isDone ? state.done.filter(x=>x!==cur.id) : [...state.done, cur.id];
+        log('Lesson updated: '+cur.id); renderLessons(); renderHome(); renderCert();
+      });
+    }
+
+    function renderTests() {
+      const t = TESTS.find(x => x.id === state.activeTest) || TESTS[0];
+      const ans = state.answers[t.id] || {};
+      const sc = state.scores[t.id];
+      const L = state.lang;
+      document.getElementById('view-tests').innerHTML = `
+        <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+          ${TESTS.map(x => `<button class="btn test-tab ${x.id===t.id?'primary':''}" data-id="${x.id}">${x.title[L]}</button>`).join('')}
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <h2>${t.title[L]}</h2>
+            ${sc ? `<span class="badge ${sc.pct>=t.pass?'ok':'err'}">${sc.pct}%</span>` : ''}
+          </div>
+          ${t.qs.map((q,qi) => `
+            <div class="card" style="background:var(--surface-2);margin-bottom:12px">
+              <div style="font-weight:700;margin-bottom:8px">${qi+1}. ${q.q[L]}</div>
+              ${q.opts[L].map((o,oi)=>`
+                <label class="opt" style="margin-bottom:6px">
+                  <input type="radio" name="${t.id}-${qi}" data-qi="${qi}" data-oi="${oi}" ${ans[qi]===oi?'checked':''}/>
+                  <span>${o}</span>
+                </label>
+              `).join('')}
+              ${sc ? `<div class="muted">💡 ${q.why[L]}</div>` : ''}
+            </div>
+          `).join('')}
+          <button class="btn primary" id="submitTestBtn">${tr('checkBtn')}</button>
+        </div>
+      `;
+      document.querySelectorAll('.test-tab').forEach(b => b.addEventListener('click', () => { state.activeTest=b.dataset.id; renderTests(); }));
+      document.querySelectorAll('#view-tests input[type=radio]').forEach(r => r.addEventListener('change', () => {
+        state.answers[t.id] = state.answers[t.id] || {};
+        state.answers[t.id][Number(r.dataset.qi)] = Number(r.dataset.oi);
+      }));
+      document.getElementById('submitTestBtn').addEventListener('click', () => {
+        const curAns = state.answers[t.id] || {};
+        const ok = t.qs.filter((q,i)=>curAns[i]===q.a).length;
+        const pct = Math.round(ok/t.qs.length*100);
+        state.scores[t.id] = { ok, pct };
+        log(`${t.id}: ${pct}%`); toast(`${tr('resultToast')} ${pct}%`);
+        renderTests(); renderHome(); renderCert();
+      });
+    }
+
+    function renderAdmin() {
+      const box = document.getElementById('view-admin');
+      if (!canAdmin()) { box.innerHTML=`<div class="card"><h3>${tr('adminDenied')}</h3><p class="muted">${tr('adminDeniedDesc')}</p></div>`; return; }
+      box.innerHTML = `
+        <div class="card" style="margin-bottom:16px">
+          <h2>${tr('adminTitle')}</h2>
+          <table>
+            <thead><tr><th>${tr('colName')}</th><th>${tr('colEmail')}</th><th>${tr('colRole')}</th><th>${tr('colStatus')}</th><th>${tr('colAction')}</th></tr></thead>
+            <tbody>
+              ${state.users.map(u => `
+                <tr>
+                  <td>${u.name}</td><td>${u.email}</td><td><span class="badge">${u.role}</span></td>
+                  <td>${u.blocked?`<span class="err">${tr('blocked')}</span>`:`<span class="ok">${tr('active')}</span>`}</td>
+                  <td>
+                    ${u.role==='super_admin' ? `<span class="muted">${tr('protected')}</span>` : `
+                      <button class="btn role-btn" data-id="${u.id}">${u.role==='admin'?tr('removeAdmin'):tr('giveAdmin')}</button>
+                      <button class="btn danger block-btn" data-id="${u.id}">${u.blocked?tr('unblock'):tr('block')}</button>
+                    `}
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3>${tr('auditTitle')}</h3>
+          <table><thead><tr><th>${tr('colTime')}</th><th>${tr('colWho')}</th><th>${tr('colAct')}</th></tr></thead>
+          <tbody>${state.logs.map(l=>`<tr><td>${l.t}</td><td>${l.who}</td><td>${l.act}</td></tr>`).join('')}</tbody></table>
+        </div>
+      `;
+      box.querySelectorAll('.role-btn').forEach(b => b.addEventListener('click', () => {
+        const u = state.users.find(x=>x.id===Number(b.dataset.id));
+        if (!u || u.role==='super_admin') return;
+        u.role = u.role==='admin'?'user':'admin';
+        if (state.user?.id===u.id) state.user=u;
+        log(`Role: ${u.email} -> ${u.role}`); syncAuth(); renderAdmin(); toast(tr('roleChanged'));
+      }));
+      box.querySelectorAll('.block-btn').forEach(b => b.addEventListener('click', () => {
+        const u = state.users.find(x=>x.id===Number(b.dataset.id));
+        if (!u || u.role==='super_admin') return;
+        u.blocked = !u.blocked;
+        log(`Block: ${u.email} -> ${u.blocked}`); renderAdmin();
+      }));
+    }
+
+    function renderCert() {
+      const ok = state.done.length===LESSONS.length && TESTS.every(t=>(state.scores[t.id]?.pct??0)>=t.pass);
+      const certName = state.user?.name || tr('guestName');
+      document.getElementById('certBox').innerHTML = ok ? `
+        <div class="card" style="text-align:center;border-color:var(--ok)">
+          <span class="badge ok">${tr('certBadge')}</span>
+          <h2 style="margin:8px 0">${certName}</h2>
+          <p class="muted">${tr('certDesc')}</p>
+          <button class="btn primary no-print" id="printCertBtn" style="margin-top:10px">${tr('printBtn')}</button>
+        </div>` : `<div class="card muted">${tr('certLocked')}</div>`;
+      document.getElementById('printCertBtn')?.addEventListener('click', () => window.print());
+    }
+
+    function syncAuth() {
+      document.getElementById('authBtn').textContent = state.user
+        ? `${state.user.name} (${state.user.blocked?'BLOCKED':state.user.role})`
+        : tr('authTitle');
+      renderHome();
+    }
+
+    document.getElementById('langSelect').addEventListener('change', (e) => {
+      state.lang = e.target.value;
+      applyLang();
+    });
+    document.querySelectorAll('#navLinks .btn').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+    document.getElementById('goLessonsBtn').addEventListener('click', () => switchView('lessons'));
+    document.getElementById('goTestsBtn').addEventListener('click', () => switchView('tests'));
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const h = document.documentElement; h.dataset.theme = h.dataset.theme==='dark'?'light':'dark';
+    });
+    const openQr = () => { renderQr(); document.getElementById('qrModal').classList.remove('hidden'); };
+    document.getElementById('qrBtn').addEventListener('click', openQr);
+    document.getElementById('goQrBtn').addEventListener('click', openQr);
+    document.getElementById('closeQrBtn').addEventListener('click', () => document.getElementById('qrModal').classList.add('hidden'));
+    document.getElementById('copyQrUrlBtn').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(window.location.href); toast(tr('copied')); }
+      catch { toast(window.location.href); }
+    });
+    document.getElementById('downloadQrBtn').addEventListener('click', downloadQrPng);
+    document.getElementById('authBtn').addEventListener('click', () => document.getElementById('authModal').classList.remove('hidden'));
+    document.getElementById('closeAuthBtn').addEventListener('click', () => document.getElementById('authModal').classList.add('hidden'));
+
+    document.getElementById('authForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('authName').value.trim();
+      const email = document.getElementById('authEmail').value.trim().toLowerCase();
+      const isSuper = email === SUPER_ADMIN_EMAIL.toLowerCase();
+      let u = state.users.find(x=>x.email===email);
+      if (!u) {
+        u = { id:Date.now(), name, email, role:isSuper?'super_admin':'user', blocked:false };
+        state.users.push(u);
+        log('Register: '+email);
+      } else {
+        u.name = name || u.name;
+        if (isSuper) u.role = 'super_admin';
+        log('Login: '+email);
+      }
+      state.user = u;
+      document.getElementById('authModal').classList.add('hidden');
+      syncAuth();
+      toast(tr('loggedIn'));
+    });
+
+    applyLang();
+  </script>
 </body>
 </html>
- 
