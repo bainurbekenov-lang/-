@@ -184,6 +184,20 @@
     }
     .modal-card.center { text-align: center; }
     .modal-card img { width: 200px; height: 200px; margin: 0 auto; border-radius: 12px; background: #fff; padding: 8px; }
+
+    @media (max-width: 768px) {
+      header { position: static; }
+      .nav-wrap { padding: 10px 14px; flex-direction: column; align-items: stretch; gap: 10px; }
+      .brand { justify-content: space-between; }
+      .nav-links { width: 100%; justify-content: space-between; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+      .nav-btn { white-space: nowrap; padding: 7px 10px; font-size: 0.85rem; }
+      .nav-wrap > div:last-child { width: 100%; justify-content: space-between; }
+      .container { margin: 16px auto; padding: 0 12px 48px; }
+      .hero { padding: 28px 18px; min-height: auto; }
+      .card { padding: 16px; }
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .modal-card { padding: 20px 16px; }
+    }
   </style>
 </head>
 <body>
@@ -215,7 +229,6 @@
   </header>
 
   <main class="container">
-    <!-- Басты бет (тек үлкен Hero + Кіру / Тіркелу) -->
     <section id="page-home">
       <div class="hero">
         <div class="pill"><span class="dot"></span> <span data-i18n="pill">Дипломдық жоба • Киберқауіпсіздік платформасы</span></div>
@@ -229,7 +242,6 @@
       </div>
     </section>
 
-    <!-- Жеке кабинет (8 модуль) -->
     <section id="page-cabinet" class="hidden" style="display:grid; gap:16px;">
       <div class="card">
         <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center;">
@@ -246,7 +258,6 @@
       </div>
     </section>
 
-    <!-- Жеке модуль оқу беті -->
     <section id="page-module" class="hidden">
       <div class="card" style="display:grid; gap:16px;">
         <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center;">
@@ -279,7 +290,6 @@
       </div>
     </section>
 
-    <!-- Тест тапсыру -->
     <section id="page-quiz" class="hidden">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
@@ -297,7 +307,6 @@
       </div>
     </section>
 
-    <!-- Әкімші панелі -->
     <section id="page-admin" class="hidden" style="display:grid; gap:16px;">
       <div class="grid-3">
         <div class="card"><div class="muted" data-i18n="statUsers">Тіркелген пайдаланушылар</div><div class="stat-num" id="statUsers">0</div></div>
@@ -329,7 +338,6 @@
     </section>
   </main>
 
-  <!-- Кіру / Тіркелу Модальды терезесі -->
   <div class="modal-backdrop hidden" id="authModal">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -344,7 +352,6 @@
     </div>
   </div>
 
-  <!-- QR Модальды терезесі -->
   <div class="modal-backdrop hidden" id="qrModal">
     <div class="modal-card center">
       <h3 style="margin:0;" data-i18n="qrTitle">QR-код арқылы кіру</h3>
