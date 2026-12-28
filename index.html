@@ -116,7 +116,7 @@
     <!-- Тіркелу / Кіру -->
     <section class="card" id="authCard">
       <h2>Тіркелу / Кіру</h2>
-      <p class="muted">Студент немесе әкімші ретінде кіріңіз. <code>bainurbekenov@gmail.com</code> автоматты түрде <strong>super_admin</strong> рөлін алады.</p>
+      <p class="muted">Студент немесе әкімші ретінде кіріңіз. Әкімші аккаунты автоматты түрде <strong>super_admin</strong> рөлін алады.</p>
       <form id="authForm" class="grid-2">
         <input id="nameInput" type="text" placeholder="Аты-жөні (мысалы: Айдос)" required />
         <input id="emailInput" type="email" placeholder="Email (мысалы: student@mail.kz)" required />
@@ -177,7 +177,6 @@
       onSnapshot, query, orderBy, limit, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // Таза firebaseConfig (браузер аудармасынсыз)
     const firebaseConfig = {
       apiKey: "AIzaSyD286CHautS0K4ojaA-jhoB7vLMsBw9Wds",
       authDomain: "cyberguard-kz-5a89a.firebaseapp.com",
@@ -214,7 +213,6 @@
     let currentSession = JSON.parse(localStorage.getItem("cg_session") || "null");
     let latestUsers = [];
 
-    // Тақырып ауыстыру
     const savedTheme = localStorage.getItem("cg_theme") || "dark";
     document.documentElement.setAttribute("data-theme", savedTheme);
     els.themeBtn.addEventListener("click", () => {
@@ -246,17 +244,24 @@
       }
 
       const liveUser = latestUsers.find(u => u.email === currentSession.email) || currentSession;
-      currentSession = liveUser;
+      currentSession = {
+        ...currentSession,
+        ...liveUser,
+        role: currentSession.email === SUPER_ADMIN_EMAIL ? "super_admin" : (liveUser.role || currentSession.role || "student")
+      };
       localStorage.setItem("cg_session", JSON.stringify(currentSession));
 
       els.authCard.classList.add("hidden");
       els.studentCard.classList.remove("hidden");
       els.logoutBtn.classList.remove("hidden");
-      els.currentUserLabel.textContent = `${liveUser.name} (${liveUser.email})`;
-      els.roleBadge.textContent = liveUser.role;
-      els.scoreText.textContent = `Ұпай: ${liveUser.score || 0}`;
+      els.currentUserLabel.textContent = `${currentSession.name} (${currentSession.email})`;
+      els.roleBadge.textContent = currentSession.role;
+      els.scoreText.textContent = `Ұпай: ${currentSession.score || 0}`;
 
-      const isAdmin = liveUser.role === "admin" || liveUser.role === "super_admin" || liveUser.email === SUPER_ADMIN_EMAIL;
+      const isAdmin =
+        currentSession.role === "admin" ||
+        currentSession.role === "super_admin" ||
+        currentSession.email === SUPER_ADMIN_EMAIL;
       els.adminCard.classList.toggle("hidden", !isAdmin);
     }
 
@@ -276,28 +281,49 @@
         updatedAt: serverTimestamp()
       };
 
-      await setDoc(doc(db, "users", docId), payload, { merge: true });
-      await writeAudit(email, "Платформаға кірді / тіркелді");
-      currentSession = payload;
+      currentSession = { ...payload };
       localStorage.setItem("cg_session", JSON.stringify(currentSession));
       renderSessionUI();
+
+      try {
+        await setDoc(doc(db, "users", docId), payload, { merge: true });
+        await writeAudit(email, "Платформаға кірді / тіркелді");
+      } catch (err) {
+        console.error("AUTH_ERROR:", err);
+        alert("Базаға жазу қатесі: " + (err?.code || err?.message || err));
+      }
     });
 
     els.logoutBtn.addEventListener("click", async () => {
-      if (currentSession) {
-        await writeAudit(currentSession.email, "Жүйеден шықты");
-      }
+      const prevEmail = currentSession?.email;
       localStorage.removeItem("cg_session");
       currentSession = null;
       renderSessionUI();
+
+      if (prevEmail) {
+        try {
+          await writeAudit(prevEmail, "Жүйеден шықты");
+        } catch (err) {
+          console.error("LOGOUT_AUDIT_ERROR:", err);
+        }
+      }
     });
 
     async function submitQuiz(delta, label) {
       if (!currentSession) return;
       const docId = emailToDocId(currentSession.email);
       const nextScore = (currentSession.score || 0) + delta;
-      await updateDoc(doc(db, "users", docId), { score: nextScore, updatedAt: serverTimestamp() });
-      await writeAudit(currentSession.email, `Тест: ${label} (${delta >= 0 ? "+" : ""}${delta})`);
+      currentSession = { ...currentSession, score: nextScore };
+      localStorage.setItem("cg_session", JSON.stringify(currentSession));
+      renderSessionUI();
+
+      try {
+        await updateDoc(doc(db, "users", docId), { score: nextScore, updatedAt: serverTimestamp() });
+        await writeAudit(currentSession.email, `Тест: ${label} (${delta >= 0 ? "+" : ""}${delta})`);
+      } catch (err) {
+        console.error("QUIZ_ERROR:", err);
+        alert("Ұпайды сақтау қатесі: " + (err?.code || err?.message || err));
+      }
     }
 
     els.quizCorrectBtn.addEventListener("click", () => submitQuiz(20, "Дұрыс жауап"));
@@ -329,11 +355,16 @@
       if (!btn || !currentSession) return;
       const targetEmail = btn.dataset.email;
       const nextRole = btn.dataset.action === "promote" ? "admin" : "student";
-      await updateDoc(doc(db, "users", emailToDocId(targetEmail)), { role: nextRole });
-      await writeAudit(currentSession.email, `${targetEmail} қолданушысына '${nextRole}' рөлі берілді`);
+
+      try {
+        await updateDoc(doc(db, "users", emailToDocId(targetEmail)), { role: nextRole });
+        await writeAudit(currentSession.email, `${targetEmail} қолданушысына '${nextRole}' рөлі берілді`);
+      } catch (err) {
+        console.error("ROLE_ERROR:", err);
+        alert("Рөлді өзгерту қатесі: " + (err?.code || err?.message || err));
+      }
     });
 
-    // Нақты уақыттағы тыңдаушылар
     onSnapshot(collection(db, "users"), (snap) => {
       els.syncStatus.innerHTML = `<span class="status-dot"></span>Firestore қосулы`;
       latestUsers = snap.docs.map(d => d.data());
@@ -352,6 +383,8 @@
         const item = d.data();
         return `<div class="log-item"><strong>${item.actor || "-"}</strong> — ${item.action || ""}</div>`;
       }).join("");
+    }, (err) => {
+      console.error("AUDIT_ERROR:", err);
     });
 
     renderSessionUI();
