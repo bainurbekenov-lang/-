@@ -36,7 +36,7 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.6;
     }
     header {
       position: sticky;
@@ -48,7 +48,7 @@
     }
     [data-theme="light"] header { background: rgba(255, 255, 255, 0.94); }
     .nav-wrap {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 12px 20px;
       display: flex;
@@ -82,7 +82,7 @@
     button { cursor: pointer; font-weight: 600; }
     .btn-primary { background: var(--accent); color: #041220; border: none; }
     .btn-ok { background: var(--ok); color: #042115; border: none; }
-    .container { max-width: 1200px; margin: 28px auto; padding: 0 20px 64px; display: grid; gap: 20px; }
+    .container { max-width: 1240px; margin: 28px auto; padding: 0 20px 64px; display: grid; gap: 20px; }
     .hero {
       background: radial-gradient(circle at 20% 20%, var(--accent-glow), transparent 55%), var(--panel);
       border: 1px solid var(--border);
@@ -108,10 +108,11 @@
     h2 { margin: 0 0 8px; font-size: 1.5rem; }
     .muted { color: var(--muted); }
     .card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
     .stat-num { font-size: 2rem; font-weight: 800; color: var(--accent); margin-top: 4px; }
-    .q-card {
+    .mod-card {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -120,6 +121,16 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .mod-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .mod-card.done { border-color: rgba(16, 185, 129, 0.55); }
+    .q-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
     }
     .opt {
       display: flex;
@@ -132,9 +143,19 @@
       cursor: pointer;
       background: var(--panel);
     }
+    .reading-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+    .reading-box ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
     table { width: 100%; border-collapse: collapse; margin-top: 8px; }
     th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
     .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: var(--panel-2); border: 1px solid var(--border); }
+    .badge.ok { color: var(--ok); border-color: rgba(16, 185, 129, 0.45); }
     .hidden { display: none !important; }
     .toast {
       position: fixed;
@@ -201,12 +222,13 @@
       <div class="hero">
         <div class="pill"><span class="dot"></span> Дипломдық жоба • Киберқауіпсіздік платформасы</div>
         <h1><span>CyberGuard</span> KZ</h1>
-        <p class="muted" style="max-width:740px; margin:0;">
+        <p class="muted" style="max-width:760px; margin:0;">
           Фишинг, QR-алаяқтық, әлеуметтік инженерия және цифрлық гигиена бойынша оқыту және тестілеу платформасы.
-          Студент немесе қызметкер ретінде тіркеліп, 6 оқу модулін өтіңіз және тест нәтижесін нақты уақытта базаға жіберіңіз.
+          Студент немесе қызметкер ретінде тіркеліп, 8 оқу модулін толық оқыңыз және тест нәтижесін нақты уақытта базаға жіберіңіз.
         </p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button class="btn-primary" type="button" id="heroAuthBtn">Тіркелу / Жүйеге кіру</button>
+          <button type="button" id="heroCabinetBtn">Модульдерге өту</button>
           <button type="button" id="heroQuizBtn">Тест тапсыру</button>
         </div>
       </div>
@@ -221,17 +243,53 @@
       </div>
     </section>
 
-    <!-- Жеке кабинет -->
+    <!-- Жеке кабинет (8 модуль) -->
     <section id="page-cabinet" class="hidden" style="display:grid; gap:16px;">
       <div class="card">
         <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center;">
           <div>
-            <h2>Жеке кабинет</h2>
-            <p class="muted" id="cabinetInfo">Оқу модульдерін кезең-кезеңімен аяқтап, тәжірибе жинаңыз.</p>
+            <h2>Жеке кабинет — 8 оқу модулі</h2>
+            <p class="muted" id="cabinetInfo">Кез келген модульді басып, толық сабақ бетін ашыңыз.</p>
           </div>
-          <span class="badge" id="cabinetRole">student</span>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span class="badge" id="progressBadge">Аяқталды: 0 / 8</span>
+            <span class="badge" id="cabinetRole">student</span>
+          </div>
         </div>
-        <div class="grid-3" id="modulesGrid" style="margin-top:16px;"></div>
+        <div class="grid-4" id="modulesGrid" style="margin-top:16px;"></div>
+      </div>
+    </section>
+
+    <!-- Жеке модуль оқу беті -->
+    <section id="page-module" class="hidden">
+      <div class="card" style="display:grid; gap:16px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button type="button" id="backToCabinetBtn">← Кабинетке оралу</button>
+          <span class="badge" id="moduleStatusBadge">Оқылуда</span>
+        </div>
+        <div class="reading-box">
+          <h2 id="modReaderTitle" style="margin:0;"></h2>
+          <p class="muted" id="modReaderLead" style="margin:0;"></p>
+          <div>
+            <h3 style="margin:0 0 6px;">Толық теория</h3>
+            <p id="modReaderTheory" style="margin:0;"></p>
+          </div>
+          <div>
+            <h3 style="margin:0 0 6px;">Өмірден нақты мысал</h3>
+            <p id="modReaderCase" style="margin:0;"></p>
+          </div>
+          <div>
+            <h3 style="margin:0 0 6px;">Қорғану ережелері</h3>
+            <ul id="modReaderRules"></ul>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="prevModBtn">← Алдыңғы модуль</button>
+            <button type="button" id="nextModBtn">Келесі модуль →</button>
+          </div>
+          <button class="btn-ok" type="button" id="completeModBtn">Модульді аяқтау</button>
+        </div>
       </div>
     </section>
 
@@ -326,28 +384,100 @@
 
     const MODULES = [
       {
+        id: "m1",
         title: "1-модуль: SMS және QR-фишинг",
-        desc: "Жалған банк хабарламаларын, «шот бұғатталды» деген ескертулерді және зиянды QR-кодтарды ажырату. Күдікті кодты сканерлемес бұрын доменді тексеріп, ресми қосымша арқылы растаңыз."
+        shortDesc: "Жалған банк SMS-тері мен зиянды QR-кодтарды ажырату.",
+        theory: "Шабуылдаушылар пайдаланушыны асықтыру үшін «шот бұғатталды» немесе «комиссияны растаңыз» деген хабарламалар жібереді. QR-кодтың артында көзге көрінбейтін жалған сілтеме жасырылуы мүмкін.",
+        caseStudy: "Көшедегі немесе мессенджердегі QR-код арқылы ашылған бет ресми банктің логин формасына ұқсайды, бірақ домені басқа болады.",
+        rules: [
+          "QR-кодты сканерлемес бұрын оның қайдан шыққанын тексеріңіз.",
+          "Банк операцияларын тек ресми мобильді қосымшадан растаңыз.",
+          "Күдікті SMS-тегі сілтемелерге өтпеңіз."
+        ]
       },
       {
+        id: "m2",
         title: "2-модуль: Құпиясөз гигиенасы және 2FA",
-        desc: "Кемінде 12 таңбадан тұратын бірегей құпиясөздерді қолдану, пароль менеджерін пайдалану және қос факторлы аутентификацияны (Authenticator немесе аппараттық кілт) қосу."
+        shortDesc: "Күшті құпиясөздер, пароль менеджері және қос факторлы қорғаныс.",
+        theory: "Бір құпиясөзді бірнеше сервисте қолдану — ең жиі кездесетін қателік. Бір сайттың базасы тараса, қалған аккаунттар да қауіпке ұшырайды.",
+        caseStudy: "Почтаға келген парольді өзгерту хаты арқылы бұзылған аккаунттардың басым бөлігінде 2FA қосылмаған.",
+        rules: [
+          "Кемінде 12 таңбадан тұратын бірегей құпиясөз құрыңыз.",
+          "Authenticator қосымшасын немесе аппараттық кілтті қолданыңыз.",
+          "SMS-кодтарды ешкімге айтпаңыз."
+        ]
       },
       {
+        id: "m3",
         title: "3-модуль: Сілтемелер мен доменді тексеру",
-        desc: "Typosquatting және homograph шабуылдарын (мысалы, әріптерді ауыстыру арқылы жасалған жалған сайттарды) тану, HTTPS сертификаты мен мекенжай жолағын мұқият қарау."
+        shortDesc: "Typosquatting, homograph шабуылдары және HTTPS тексеру.",
+        theory: "Алаяқтар танымал брендтердің атауына ұқсас домендер тіркейді (мысалы, әріптерді санмен немесе кириллицамен алмастыру).",
+        caseStudy: "Төлем сілтемесіндегі paypa1-secure.com немесе ұқсас қосалқы домендер қаржы деректерін жинауға арналады.",
+        rules: [
+          "Мекенжай жолағындағы негізгі доменді әрқашан оқыңыз.",
+          "Маңызды кабинеттерге бетбелгі немесе ресми портал арқылы кіріңіз.",
+          "Күмәнді қысқартылған сілтемелерді алдын ала тексеріңіз."
+        ]
       },
       {
+        id: "m4",
         title: "4-модуль: Әлеуметтік инженерия және Deepfake",
-        desc: "Басшылықтың, қауіпсіздік қызметінің немесе таныстардың атынан жасалатын психологиялық қысымға төтеп беру, дауыстық/бейне қоңырауларды балама арна арқылы қайта тексеру."
+        shortDesc: "Психологиялық қысым, жалған қоңыраулар мен бейне/дауыс.",
+        theory: "Техникалық бұзудан бұрын шабуылдаушылар адамның эмоциясына — қорқынышқа, құпиялылыққа немесе шұғылдыққа әсер етеді.",
+        caseStudy: "«Қауіпсіздік қызметінен» немесе басшының дауысымен түскен қоңырау ақша аударуды немесе код сұрауды талап етеді.",
+        rules: [
+          "Шұғыл талап қойылғанда кідіріс жасаңыз.",
+          "Өтінішті басқа байланыс арнасымен қайта растаңыз.",
+          "Қызметтік құжаттарды телефон арқылы жібермеңіз."
+        ]
       },
       {
+        id: "m5",
         title: "5-модуль: Электрондық пошта және тіркемелер",
-        desc: "Күдікті хаттардағы макростары бар құжаттарды, архивтерді және орындалатын файлдарды ашпау, жіберушінің SPF/DKIM/DMARC сәйкестігіне және тақырып мазмұнына назар аудару."
+        shortDesc: "Қауіпті тіркемелер, макростар және жалған хаттар.",
+        theory: "Есепшот, келісімшарт немесе жеткізу түбіртегі түріндегі архивтер мен құжаттар зиянды кодты іске қосуы мүмкін.",
+        caseStudy: "Күтпеген .zip немесе макросы бар файлды ашқаннан кейін компьютердегі файлдар шифрланып қалады.",
+        rules: [
+          "Бейтаныс жіберушілердің тіркемелерін ашпаңыз.",
+          "Жіберушінің толық электрондық адресін салыстырыңыз.",
+          "Кеңсе бағдарламаларында күдікті макростарды бұғаттаңыз."
+        ]
       },
       {
-        title: "6-модуль: Құрылғы, Wi-Fi және инцидентке әрекет",
-        desc: "Ашық Wi-Fi желілерінде VPN қолдану, операциялық жүйені уақытылы жаңарту және шабуыл байқалған жағдайда сеанстарды дереу аяқтап, ақпараттық қауіпсіздік бөліміне хабарлау."
+        id: "m6",
+        title: "6-модуль: Құрылғы, Wi-Fi және жаңартулар",
+        shortDesc: "Ашық желілер, VPN және жүйені уақытылы жаңарту.",
+        theory: "Қорғалмаған қоғамдық Wi-Fi желілерінде трафикті ұстап қалу қаупі бар, ал ескірген жүйелерде жабылмаған осалдықтар қалады.",
+        caseStudy: "Кафедегі ашық Wi-Fi арқылы жұмыс поштасына кіру сеанстың ұрлануына әкелуі мүмкін.",
+        rules: [
+          "Ашық Wi-Fi-да сенімді VPN қолданыңыз.",
+          "Операциялық жүйе мен браузерді автоматты жаңартыңыз.",
+          "Қолданылмайтын Bluetooth және рұқсаттарды өшіріңіз."
+        ]
+      },
+      {
+        id: "m7",
+        title: "7-модуль: Жеке деректер мен әлеуметтік желі",
+        shortDesc: "Цифрлық із, геолокация және OSINT қауіптері.",
+        theory: "Әлеуметтік желідегі фотолар, құжаттардың шеті және күнделікті маршруттар мақсатты фишингке (spear phishing) негіз болады.",
+        caseStudy: "Жұмыс куәлігінің немесе билеттің суреті желіге жүктелген соң аккаунтты қалпына келтіру әрекеттері басталады.",
+        rules: [
+          "Құжаттар мен жеке деректерді жарияламаңыз.",
+          "Профильдің құпиялылық баптауларын шектеңіз.",
+          "Үшінші тарап қосымшаларына артық рұқсат бермеңіз."
+        ]
+      },
+      {
+        id: "m8",
+        title: "8-модуль: Инцидентке әрекет және есеп беру",
+        shortDesc: "Бұзушылық кезіндегі алғашқы қадамдар мен аудит.",
+        theory: "Кез келген қауіпсіздік оқиғасы кезінде уақыт фактор шешуші рөл атқарады: дұрыс әрекет зиянды барынша азайтады.",
+        caseStudy: "Күдікті сілтемеге өткеннен кейін парольді дереу ауыстырып, сеанстарды жабу аккаунтты сақтап қалады.",
+        rules: [
+          "Құпиясөздерді дереу ауыстырып, белсенді сеанстарды аяқтаңыз.",
+          "Күдікті хат/скриншотты өшірмей, дәлел ретінде сақтаңыз.",
+          "Оқиғаны әкімшіге немесе қауіпсіздік тобына хабарлаңыз."
+        ]
       }
     ];
 
@@ -391,11 +521,14 @@
     const pages = {
       home: document.getElementById("page-home"),
       cabinet: document.getElementById("page-cabinet"),
+      module: document.getElementById("page-module"),
       quiz: document.getElementById("page-quiz"),
       admin: document.getElementById("page-admin")
     };
 
     let session = JSON.parse(localStorage.getItem("cg_session") || "null");
+    let completedModules = new Set(JSON.parse(localStorage.getItem("cg_modules") || "[]"));
+    let activeModuleIndex = 0;
     let users = [];
     let results = [];
 
@@ -409,12 +542,14 @@
         name = "home";
       }
       Object.entries(pages).forEach(([k, el]) => el.classList.toggle("hidden", k !== name));
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.page === name));
+      const navTarget = name === "module" ? "cabinet" : name;
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.page === navTarget));
     }
 
     document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => setPage(b.dataset.page)));
     document.getElementById("openAuthBtn").addEventListener("click", () => { setPage("home"); document.getElementById("authName").focus(); });
     document.getElementById("heroAuthBtn").addEventListener("click", () => document.getElementById("authName").focus());
+    document.getElementById("heroCabinetBtn").addEventListener("click", () => setPage("cabinet"));
     document.getElementById("heroQuizBtn").addEventListener("click", () => setPage("quiz"));
 
     document.getElementById("copyUrlBtn").addEventListener("click", async () => {
@@ -422,17 +557,70 @@
       catch { showToast(shareUrl); }
     });
 
-    // 6 модульді рендерлеу
-    const modulesGrid = document.getElementById("modulesGrid");
-    modulesGrid.innerHTML = MODULES.map(m => `
-      <div class="q-card">
-        <div>
-          <strong>${m.title}</strong>
-          <p class="muted" style="margin:8px 0 0;">${m.desc}</p>
-        </div>
-        <button class="btn-primary" type="button" data-module="${m.title}">Модульді аяқтау</button>
-      </div>
-    `).join("");
+    function renderModulesGrid() {
+      const grid = document.getElementById("modulesGrid");
+      grid.innerHTML = MODULES.map((m, idx) => {
+        const done = completedModules.has(m.id);
+        return `
+          <div class="mod-card ${done ? "done" : ""}" data-mod-index="${idx}">
+            <div>
+              <div style="display:flex; justify-content:space-between; gap:8px; align-items:flex-start;">
+                <strong>${m.title}</strong>
+                <span class="badge ${done ? "ok" : ""}">${done ? "Аяқталды" : "Ашу"}</span>
+              </div>
+              <p class="muted" style="margin:8px 0 0;">${m.shortDesc}</p>
+            </div>
+            <button class="btn-primary" type="button">Модульді оқу</button>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("progressBadge").textContent = `Аяқталды: ${completedModules.size} / ${MODULES.length}`;
+    }
+
+    function openModule(idx) {
+      activeModuleIndex = (idx + MODULES.length) % MODULES.length;
+      const m = MODULES[activeModuleIndex];
+      const done = completedModules.has(m.id);
+
+      document.getElementById("modReaderTitle").textContent = m.title;
+      document.getElementById("modReaderLead").textContent = m.shortDesc;
+      document.getElementById("modReaderTheory").textContent = m.theory;
+      document.getElementById("modReaderCase").textContent = m.caseStudy;
+      document.getElementById("modReaderRules").innerHTML = m.rules.map(r => `<li>${r}</li>`).join("");
+
+      const badge = document.getElementById("moduleStatusBadge");
+      badge.textContent = done ? "Аяқталды" : "Оқылуда";
+      badge.className = done ? "badge ok" : "badge";
+
+      setPage("module");
+    }
+
+    document.getElementById("modulesGrid").addEventListener("click", (e) => {
+      const card = e.target.closest(".mod-card");
+      if (!card) return;
+      openModule(Number(card.dataset.modIndex));
+    });
+
+    document.getElementById("backToCabinetBtn").addEventListener("click", () => setPage("cabinet"));
+    document.getElementById("prevModBtn").addEventListener("click", () => openModule(activeModuleIndex - 1));
+    document.getElementById("nextModBtn").addEventListener("click", () => openModule(activeModuleIndex + 1));
+
+    document.getElementById("completeModBtn").addEventListener("click", async () => {
+      if (!session) { showToast("Алдымен жүйеге кіріңіз"); setPage("home"); return; }
+      const m = MODULES[activeModuleIndex];
+      completedModules.add(m.id);
+      localStorage.setItem("cg_modules", JSON.stringify([...completedModules]));
+      renderModulesGrid();
+      openModule(activeModuleIndex);
+
+      try {
+        await setDoc(doc(db, "users", emailToDocId(session.email)), { updatedAt: serverTimestamp() }, { merge: true });
+        await writeAudit(session.email, `Модуль аяқталды: ${m.title}`);
+        showToast("Модуль аяқталды");
+      } catch (err) {
+        showToast("Сақтау қатесі: " + err.code);
+      }
+    });
 
     function emailToDocId(email) {
       return email.trim().toLowerCase().replace(/[^a-z0-9]/g, "_");
@@ -501,19 +689,6 @@
       renderAuthAndHeader();
       setPage("home");
       if (prev) { try { await writeAudit(prev, "Жүйеден шықты"); } catch {} }
-    });
-
-    modulesGrid.addEventListener("click", async (e) => {
-      const btn = e.target.closest("button[data-module]");
-      if (!btn) return;
-      if (!session) { showToast("Алдымен жүйеге кіріңіз"); setPage("home"); return; }
-      try {
-        await setDoc(doc(db, "users", emailToDocId(session.email)), { updatedAt: serverTimestamp() }, { merge: true });
-        await writeAudit(session.email, `Модуль аяқталды: ${btn.dataset.module}`);
-        showToast("Модуль аяқталды");
-      } catch (err) {
-        showToast("Сақтау қатесі: " + err.code);
-      }
     });
 
     quizForm.addEventListener("submit", async (e) => {
@@ -597,6 +772,7 @@
         : "Әзірге жазба жоқ.";
     });
 
+    renderModulesGrid();
     renderAuthAndHeader();
     setPage("home");
   </script>
