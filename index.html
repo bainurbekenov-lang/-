@@ -7,26 +7,28 @@
   <title>CyberGuard KZ — Киберқауіпсіздік платформасы</title>
   <style>
     :root {
-      --bg: #0b1020;
-      --panel: #131b33;
-      --panel-2: #192444;
-      --text: #eef2ff;
-      --muted: #9aa7cc;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
+      --bg: #050b16;
+      --panel: #0b1528;
+      --panel-2: #11203b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #0ea5e9;
+      --accent-glow: rgba(14, 165, 233, 0.25);
+      --ok: #10b981;
       --danger: #ef4444;
-      --border: rgba(255, 255, 255, 0.12);
+      --border: rgba(148, 163, 184, 0.18);
     }
     [data-theme="light"] {
-      --bg: #f4f7fb;
+      --bg: #f1f5f9;
       --panel: #ffffff;
-      --panel-2: #eef2f7;
+      --panel-2: #e2e8f0;
       --text: #0f172a;
       --muted: #475569;
       --accent: #0284c7;
-      --accent-2: #16a34a;
+      --accent-glow: rgba(2, 132, 199, 0.18);
+      --ok: #059669;
       --danger: #dc2626;
-      --border: rgba(15, 23, 42, 0.12);
+      --border: rgba(15, 23, 42, 0.14);
     }
     * { box-sizing: border-box; }
     body {
@@ -34,190 +36,273 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
     }
     header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 21, 40, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="light"] header { background: rgba(255, 255, 255, 0.94); }
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 24px;
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 10;
     }
-    .brand { font-weight: 800; font-size: 1.15rem; }
-    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; }
+    .brand small { display: block; font-size: 0.68rem; color: var(--muted); letter-spacing: 0.08em; font-weight: 600; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .nav-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 7px 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .nav-btn.active, .nav-btn:hover { color: var(--text); background: var(--panel-2); border-color: var(--border); }
     button, input {
       font: inherit;
       border-radius: 10px;
       border: 1px solid var(--border);
-      padding: 9px 13px;
+      padding: 9px 14px;
       background: var(--panel-2);
       color: var(--text);
     }
     button { cursor: pointer; font-weight: 600; }
-    button.primary { background: var(--accent); color: #04101c; border: none; }
-    button.success { background: var(--accent-2); color: #052010; border: none; }
-    button.danger { background: var(--danger); color: #fff; border: none; }
-    main {
-      max-width: 1140px;
-      margin: 24px auto;
-      padding: 0 16px 56px;
+    .btn-primary { background: var(--accent); color: #041220; border: none; }
+    .btn-ok { background: var(--ok); color: #042115; border: none; }
+    .container { max-width: 1200px; margin: 28px auto; padding: 0 20px 64px; display: grid; gap: 20px; }
+    .hero {
+      background: radial-gradient(circle at 20% 20%, var(--accent-glow), transparent 55%), var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 38px;
       display: grid;
       gap: 18px;
     }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-    }
-    h2, h3 { margin: 0 0 10px; }
-    .muted { color: var(--muted); font-size: 0.92rem; }
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-    }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-    .lesson {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      display: grid;
+    .pill {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
+      width: fit-content;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+    h1 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; }
+    h1 span { color: var(--accent); }
+    h2 { margin: 0 0 8px; font-size: 1.5rem; }
+    .muted { color: var(--muted); }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .stat-num { font-size: 2rem; font-weight: 800; color: var(--accent); margin-top: 4px; }
+    .q-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .opt {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-top: 8px;
+      cursor: pointer;
+      background: var(--panel);
     }
     table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-    th, td {
-      text-align: left;
-      padding: 10px 8px;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.92rem;
+    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: var(--panel-2); border: 1px solid var(--border); }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--ok);
+      color: #052014;
+      font-weight: 700;
+      padding: 12px 16px;
+      border-radius: 12px;
+      z-index: 50;
     }
-    .status-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 6px; background: var(--accent-2); }
-    .hidden { display: none; }
     .log-item { padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 0.9rem; }
-    .qr-box { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-    .qr-box img { width: 148px; height: 148px; border-radius: 12px; background: #fff; padding: 6px; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 16px;
+    }
+    .modal-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      display: grid;
+      gap: 12px;
+    }
+    .modal-card img { width: 200px; height: 200px; margin: 0 auto; border-radius: 12px; background: #fff; padding: 8px; }
   </style>
 </head>
 <body>
   <header>
-    <div class="row">
-      <span class="brand">🛡️ CyberGuard KZ</span>
-      <span class="badge" id="syncStatus"><span class="status-dot"></span>Firestore байланысы тексерілуде...</span>
-    </div>
-    <div class="row">
-      <span class="muted" id="currentUserLabel">Қонақ</span>
-      <button id="themeBtn" type="button">🌙 / ☀️</button>
-      <button id="logoutBtn" type="button" class="hidden">Шығу</button>
+    <div class="nav-wrap">
+      <div class="brand">
+        <span>🛡️ CyberGuard KZ</span>
+        <small id="syncLabel">Firestore қосылуда...</small>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-btn active" data-page="home">Басты бет</button>
+        <button class="nav-btn" data-page="cabinet">Жеке кабинет</button>
+        <button class="nav-btn" data-page="quiz">Тест тапсыру</button>
+        <button class="nav-btn hidden" id="navAdmin" data-page="admin">Әкімші панелі</button>
+      </nav>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button type="button" id="qrHeaderBtn" title="QR-код">QR</button>
+        <span class="muted" id="userChip">Қонақ</span>
+        <button type="button" id="themeToggle">🌙 / ☀️</button>
+        <button type="button" class="btn-primary" id="openAuthBtn">Кіру / Тіркелу</button>
+        <button type="button" class="hidden" id="logoutBtn">Шығу</button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="card" id="authCard">
-      <h2>Тіркелу / Кіру</h2>
-      <p class="muted">Студент немесе әкімші ретінде кіріңіз. Әкімші аккаунты автоматты түрде <strong>super_admin</strong> рөлін алады.</p>
-      <form id="authForm" class="grid-2">
-        <input id="nameInput" type="text" placeholder="Аты-жөні (мысалы: Айдос)" required />
-        <input id="emailInput" type="email" placeholder="Email (мысалы: student@mail.kz)" required />
-        <button class="primary" type="submit">Кіру / Тіркелу</button>
-      </form>
-    </section>
-
-    <section class="card">
-      <h2>QR-код арқылы кіру</h2>
-      <div class="qr-box">
-        <img id="qrImg" alt="CyberGuard KZ QR" />
-        <div>
-          <p class="muted" style="margin-top:0;">Телефон камерасымен сканерлеп, платформаға тікелей кіріңіз, сабақ оқыңыз және тест тапсырыңыз.</p>
-          <div class="row">
-            <button type="button" id="copyLinkBtn">Сілтемені көшіру</button>
-            <span class="muted" id="linkText"></span>
-          </div>
+  <main class="container">
+    <!-- Басты бет -->
+    <section id="page-home" class="grid-2" style="grid-template-columns:1fr;">
+      <div class="hero">
+        <div class="pill"><span class="dot"></span> Дипломдық жоба • Киберқауіпсіздік платформасы</div>
+        <h1><span>CyberGuard</span> KZ</h1>
+        <p class="muted" style="max-width:740px; margin:0;">
+          Фишинг, QR-алаяқтық, әлеуметтік инженерия және цифрлық гигиена бойынша оқыту және тестілеу платформасы.
+          Студент немесе қызметкер ретінде тіркеліп, 6 оқу модулін өтіңіз және тест нәтижесін нақты уақытта базаға жіберіңіз.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn-primary" type="button" id="heroAuthBtn">Тіркелу / Жүйеге кіру</button>
+          <button type="button" id="heroQuizBtn">Тест тапсыру</button>
         </div>
+      </div>
+
+      <div class="card" id="authBox">
+        <h2>Тіркелу / Жүйеге кіру</h2>
+        <form id="authForm" class="grid-2">
+          <input id="authName" type="text" placeholder="Аты-жөні (мысалы: Айдос)" required />
+          <input id="authEmail" type="email" placeholder="Email (мысалы: student@mail.kz)" required />
+          <button class="btn-primary" type="submit">Кіру / Тіркелу</button>
+        </form>
       </div>
     </section>
 
-    <div id="workspace" class="hidden" style="display:grid; gap:18px;">
-      <section class="card">
-        <div class="row" style="justify-content: space-between;">
+    <!-- Жеке кабинет -->
+    <section id="page-cabinet" class="hidden" style="display:grid; gap:16px;">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center;">
           <div>
-            <h2>Фишингке қарсы оқу модульдері</h2>
-            <p class="muted">Әр сабақты оқып, нәтижені тіркеңіз.</p>
+            <h2>Жеке кабинет</h2>
+            <p class="muted" id="cabinetInfo">Оқу модульдерін кезең-кезеңімен аяқтап, тәжірибе жинаңыз.</p>
           </div>
-          <div class="row">
-            <span class="badge" id="roleBadge">student</span>
-            <span class="badge" id="scoreBadge">Ұпай: 0</span>
-          </div>
+          <span class="badge" id="cabinetRole">student</span>
         </div>
-        <div class="grid-2" style="margin-top:12px;">
-          <div class="lesson">
-            <strong>1-сабақ: SMS және QR-фишинг</strong>
-            <span class="muted">Жалған банк хабарламалары мен QR-кодтар арқылы логин ұрлауды ажырату.</span>
-            <button class="primary" type="button" data-lesson="SMS және QR-фишинг">Сабақты аяқтау (+10)</button>
-          </div>
-          <div class="lesson">
-            <strong>2-сабақ: Сілтемелер мен 2FA қорғанысы</strong>
-            <span class="muted">Доменді тексеру, қос факторлы аутентификация және күдікті хаттар.</span>
-            <button class="primary" type="button" data-lesson="Сілтемелер мен 2FA">Сабақты аяқтау (+10)</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="card grid-2">
-        <div>
-          <h3>1-тест: Күдікті SMS</h3>
-          <p class="muted">Банктен «QR-код арқылы шотты растаңыз» деген SMS келді. Не істейсіз?</p>
-          <div class="row">
-            <button class="success" type="button" id="quiz1Good">Ресми қосымшадан тексеремін (+20)</button>
-            <button class="danger" type="button" id="quiz1Bad">Сілтемеге өтемін (0)</button>
-          </div>
-        </div>
-        <div>
-          <h3>2-тест: Құпия сөз және домен</h3>
-          <p class="muted">Почтаға <code>paypa1-secure.com</code> хат келді. Дұрыс әрекет қайсы?</p>
-          <div class="row">
-            <button class="success" type="button" id="quiz2Good">Хатты елемеймін / фишинг ретінде белгілеймін (+20)</button>
-            <button class="danger" type="button" id="quiz2Bad">Пароль жазамын (0)</button>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <section class="card hidden" id="adminCard">
-      <h2>Админ панель (Real-Time)</h2>
-      <p class="muted">Тіркелген қолданушылар тізімі және рөл басқару.</p>
-      <div style="overflow-x: auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>Аты</th>
-              <th>Email</th>
-              <th>Рөлі</th>
-              <th>Ұпай</th>
-              <th>Әрекет</th>
-            </tr>
-          </thead>
-          <tbody id="usersTableBody"></tbody>
-        </table>
+        <div class="grid-3" id="modulesGrid" style="margin-top:16px;"></div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>Audit Log</h2>
-      <div id="auditLogList" class="muted">Жазбалар жүктелуде...</div>
+    <!-- Тест тапсыру -->
+    <section id="page-quiz" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h2>Киберқауіпсіздік бойынша тест</h2>
+            <p class="muted">Барлығы 5 сұрақ. Әр сұраққа бір дұрыс жауап таңдап, нәтижені сақтаңыз.</p>
+          </div>
+          <span class="badge">5 сұрақ</span>
+        </div>
+        <form id="quizForm" style="margin-top:14px;"></form>
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:12px;">
+          <button class="btn-ok" type="submit" form="quizForm">Тестті аяқтау және сақтау</button>
+          <strong id="quizResultText"></strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Әкімші панелі -->
+    <section id="page-admin" class="hidden" style="display:grid; gap:16px;">
+      <div class="grid-3">
+        <div class="card"><div class="muted">Тіркелген пайдаланушылар</div><div class="stat-num" id="statUsers">0</div></div>
+        <div class="card"><div class="muted">Тапсырылған тесттер саны</div><div class="stat-num" id="statAttempts">0</div></div>
+        <div class="card"><div class="muted">Орташа нәтиже</div><div class="stat-num" id="statAvg">0%</div></div>
+      </div>
+
+      <div class="card">
+        <h2>Пайдаланушылар тізімі</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Аты</th><th>Email</th><th>Рөлі</th><th>Әрекет</th></tr></thead>
+            <tbody id="adminUsersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Барлық тест нәтижелері</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Пайдаланушы</th><th>Нәтиже</th><th>Пайызы</th><th>Деңгейі</th></tr></thead>
+            <tbody id="adminResultsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Audit Log (Real-Time)</h2>
+        <div id="auditContainer" class="muted">Жазбалар жүктелуде...</div>
+      </div>
     </section>
   </main>
+
+  <!-- QR Модальды терезе -->
+  <div class="modal-backdrop hidden" id="qrModal">
+    <div class="modal-card">
+      <h3 style="margin:0;">QR-код арқылы кіру</h3>
+      <p class="muted" style="margin:0;">Телефон камерасымен сканерлеп, платформаны ашыңыз.</p>
+      <img id="qrCodeImg" alt="QR Code" />
+      <small class="muted" id="urlLabel" style="word-break:break-all;"></small>
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+        <button type="button" class="btn-primary" id="copyUrlBtn">Сілтемені көшіру</button>
+        <button type="button" id="closeQrBtn">Жабу</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -238,223 +323,282 @@
 
     const SUPER_ADMIN_EMAIL = "bainurbekenov@gmail.com";
     const PUBLIC_URL = "https://bainurbekenov-lang.github.io/-/";
+
+    const MODULES = [
+      {
+        title: "1-модуль: SMS және QR-фишинг",
+        desc: "Жалған банк хабарламаларын, «шот бұғатталды» деген ескертулерді және зиянды QR-кодтарды ажырату. Күдікті кодты сканерлемес бұрын доменді тексеріп, ресми қосымша арқылы растаңыз."
+      },
+      {
+        title: "2-модуль: Құпиясөз гигиенасы және 2FA",
+        desc: "Кемінде 12 таңбадан тұратын бірегей құпиясөздерді қолдану, пароль менеджерін пайдалану және қос факторлы аутентификацияны (Authenticator немесе аппараттық кілт) қосу."
+      },
+      {
+        title: "3-модуль: Сілтемелер мен доменді тексеру",
+        desc: "Typosquatting және homograph шабуылдарын (мысалы, әріптерді ауыстыру арқылы жасалған жалған сайттарды) тану, HTTPS сертификаты мен мекенжай жолағын мұқият қарау."
+      },
+      {
+        title: "4-модуль: Әлеуметтік инженерия және Deepfake",
+        desc: "Басшылықтың, қауіпсіздік қызметінің немесе таныстардың атынан жасалатын психологиялық қысымға төтеп беру, дауыстық/бейне қоңырауларды балама арна арқылы қайта тексеру."
+      },
+      {
+        title: "5-модуль: Электрондық пошта және тіркемелер",
+        desc: "Күдікті хаттардағы макростары бар құжаттарды, архивтерді және орындалатын файлдарды ашпау, жіберушінің SPF/DKIM/DMARC сәйкестігіне және тақырып мазмұнына назар аудару."
+      },
+      {
+        title: "6-модуль: Құрылғы, Wi-Fi және инцидентке әрекет",
+        desc: "Ашық Wi-Fi желілерінде VPN қолдану, операциялық жүйені уақытылы жаңарту және шабуыл байқалған жағдайда сеанстарды дереу аяқтап, ақпараттық қауіпсіздік бөліміне хабарлау."
+      }
+    ];
+
+    const QUESTIONS = [
+      { q: "1. Фишинг хабарламасының ең басты белгісі қандай?", opts: ["Ресми логотипі болуы", "Асықтырып, күмәнді сілтеме арқылы құпия дерек сұрауы", "Жұмыс уақытында келуі"], ans: 1 },
+      { q: "2. Банктен QR-код арқылы шотты растау SMS келсе не істейсіз?", opts: ["Сілтемеге өтемін", "Ресми қосымшадан тексеремін", "SMS-ке PIN жазамын"], ans: 1 },
+      { q: "3. Сенімді құпиясөзге қандай талап қойылады?", opts: ["Туған күн", "Кемінде 12 таңба, әріп/сан/символ", "Логинмен бірдей сөз"], ans: 1 },
+      { q: "4. Қос факторлы аутентификация (2FA) не үшін қажет?", opts: ["Интернетті тездету", "Пароль ұрланса да аккаунтты қорғау", "Кэш тазалау"], ans: 1 },
+      { q: "5. paypa1-secure.com домені нені білдіреді?", opts: ["Ресми төлем беті", "Фишингтік (жалған) домен", "Мемлекеттік портал"], ans: 1 }
+    ];
+
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
     const shareUrl = window.location.protocol.startsWith("http") ? window.location.href : PUBLIC_URL;
-    document.getElementById("linkText").textContent = shareUrl;
-    document.getElementById("qrImg").src =
-      `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(shareUrl)}`;
+    document.getElementById("urlLabel").textContent = shareUrl;
+    document.getElementById("qrCodeImg").src =
+      `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(shareUrl)}`;
 
-    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        alert("Сілтеме көшірілді!");
-      } catch {
-        alert(shareUrl);
-      }
-    });
+    const qrModal = document.getElementById("qrModal");
+    document.getElementById("qrHeaderBtn").addEventListener("click", () => qrModal.classList.remove("hidden"));
+    document.getElementById("closeQrBtn").addEventListener("click", () => qrModal.classList.add("hidden"));
+    qrModal.addEventListener("click", (e) => { if (e.target === qrModal) qrModal.classList.add("hidden"); });
 
-    const els = {
-      syncStatus: document.getElementById("syncStatus"),
-      currentUserLabel: document.getElementById("currentUserLabel"),
-      themeBtn: document.getElementById("themeBtn"),
-      logoutBtn: document.getElementById("logoutBtn"),
-      authCard: document.getElementById("authCard"),
-      authForm: document.getElementById("authForm"),
-      nameInput: document.getElementById("nameInput"),
-      emailInput: document.getElementById("emailInput"),
-      workspace: document.getElementById("workspace"),
-      roleBadge: document.getElementById("roleBadge"),
-      scoreBadge: document.getElementById("scoreBadge"),
-      adminCard: document.getElementById("adminCard"),
-      usersTableBody: document.getElementById("usersTableBody"),
-      auditLogList: document.getElementById("auditLogList")
-    };
+    const toastEl = document.getElementById("toast");
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.add("hidden"), 2600);
+    }
 
-    let currentSession = JSON.parse(localStorage.getItem("cg_session") || "null");
-    let latestUsers = [];
-
-    const savedTheme = localStorage.getItem("cg_theme") || "dark";
-    document.documentElement.setAttribute("data-theme", savedTheme);
-    els.themeBtn.addEventListener("click", () => {
+    const theme = localStorage.getItem("cg_theme") || "dark";
+    document.documentElement.setAttribute("data-theme", theme);
+    document.getElementById("themeToggle").addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
       localStorage.setItem("cg_theme", next);
     });
+
+    const pages = {
+      home: document.getElementById("page-home"),
+      cabinet: document.getElementById("page-cabinet"),
+      quiz: document.getElementById("page-quiz"),
+      admin: document.getElementById("page-admin")
+    };
+
+    let session = JSON.parse(localStorage.getItem("cg_session") || "null");
+    let users = [];
+    let results = [];
+
+    function isAdminUser(u) {
+      return u && (u.role === "admin" || u.role === "super_admin" || u.email === SUPER_ADMIN_EMAIL);
+    }
+
+    function setPage(name) {
+      if (name === "admin" && !isAdminUser(session)) {
+        showToast("Әкімші панелі тек әкімшіге ашық");
+        name = "home";
+      }
+      Object.entries(pages).forEach(([k, el]) => el.classList.toggle("hidden", k !== name));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.page === name));
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => setPage(b.dataset.page)));
+    document.getElementById("openAuthBtn").addEventListener("click", () => { setPage("home"); document.getElementById("authName").focus(); });
+    document.getElementById("heroAuthBtn").addEventListener("click", () => document.getElementById("authName").focus());
+    document.getElementById("heroQuizBtn").addEventListener("click", () => setPage("quiz"));
+
+    document.getElementById("copyUrlBtn").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(shareUrl); showToast("Сілтеме көшірілді"); }
+      catch { showToast(shareUrl); }
+    });
+
+    // 6 модульді рендерлеу
+    const modulesGrid = document.getElementById("modulesGrid");
+    modulesGrid.innerHTML = MODULES.map(m => `
+      <div class="q-card">
+        <div>
+          <strong>${m.title}</strong>
+          <p class="muted" style="margin:8px 0 0;">${m.desc}</p>
+        </div>
+        <button class="btn-primary" type="button" data-module="${m.title}">Модульді аяқтау</button>
+      </div>
+    `).join("");
 
     function emailToDocId(email) {
       return email.trim().toLowerCase().replace(/[^a-z0-9]/g, "_");
     }
 
     async function writeAudit(actor, action) {
-      await addDoc(collection(db, "audit_logs"), {
-        actor,
-        action,
-        createdAt: serverTimestamp(),
-        clientTime: Date.now()
-      });
+      await addDoc(collection(db, "audit_logs"), { actor, action, createdAt: serverTimestamp(), clientTime: Date.now() });
     }
 
-    function renderSessionUI() {
-      if (!currentSession) {
-        els.authCard.classList.remove("hidden");
-        els.workspace.classList.add("hidden");
-        els.adminCard.classList.add("hidden");
-        els.logoutBtn.classList.add("hidden");
-        els.currentUserLabel.textContent = "Қонақ";
-        return;
+    const quizForm = document.getElementById("quizForm");
+    quizForm.innerHTML = QUESTIONS.map((item, idx) => `
+      <div class="q-card" style="margin-bottom:14px;">
+        <strong>${item.q}</strong>
+        ${item.opts.map((opt, oIdx) => `
+          <label class="opt">
+            <input type="radio" name="q${idx}" value="${oIdx}" required />
+            <span>${opt}</span>
+          </label>
+        `).join("")}
+      </div>
+    `).join("");
+
+    function renderAuthAndHeader() {
+      const admin = isAdminUser(session);
+      document.getElementById("navAdmin").classList.toggle("hidden", !admin);
+      document.getElementById("authBox").classList.toggle("hidden", !!session);
+      document.getElementById("openAuthBtn").classList.toggle("hidden", !!session);
+      document.getElementById("logoutBtn").classList.toggle("hidden", !session);
+      document.getElementById("userChip").textContent = session ? `${session.name} (${session.email})` : "Қонақ";
+
+      if (session) {
+        const live = users.find(u => u.email === session.email) || session;
+        session = { ...session, ...live, role: session.email === SUPER_ADMIN_EMAIL ? "super_admin" : (live.role || "student") };
+        localStorage.setItem("cg_session", JSON.stringify(session));
+        document.getElementById("cabinetRole").textContent = session.role;
+        document.getElementById("cabinetInfo").textContent = `Қош келдіңіз, ${session.name}. Рөліңіз: ${session.role}.`;
       }
-
-      const liveUser = latestUsers.find(u => u.email === currentSession.email) || currentSession;
-      currentSession = {
-        ...currentSession,
-        ...liveUser,
-        role: currentSession.email === SUPER_ADMIN_EMAIL ? "super_admin" : (liveUser.role || currentSession.role || "student")
-      };
-      localStorage.setItem("cg_session", JSON.stringify(currentSession));
-
-      els.authCard.classList.add("hidden");
-      els.workspace.classList.remove("hidden");
-      els.logoutBtn.classList.remove("hidden");
-      els.currentUserLabel.textContent = `${currentSession.name} (${currentSession.email})`;
-      els.roleBadge.textContent = currentSession.role;
-      els.scoreBadge.textContent = `Ұпай: ${currentSession.score || 0}`;
-
-      const isAdmin =
-        currentSession.role === "admin" ||
-        currentSession.role === "super_admin" ||
-        currentSession.email === SUPER_ADMIN_EMAIL;
-      els.adminCard.classList.toggle("hidden", !isAdmin);
     }
 
-    els.authForm.addEventListener("submit", async (e) => {
+    document.getElementById("authForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const name = els.nameInput.value.trim();
-      const email = els.emailInput.value.trim().toLowerCase();
-      const docId = emailToDocId(email);
-      const existing = latestUsers.find(u => u.email === email);
+      const name = document.getElementById("authName").value.trim();
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
+      const existing = users.find(u => u.email === email);
       const role = email === SUPER_ADMIN_EMAIL ? "super_admin" : (existing?.role || "student");
+      const payload = { name: name || existing?.name || email, email, role, updatedAt: serverTimestamp() };
 
-      const payload = {
-        name: name || existing?.name || email,
-        email,
-        role,
-        score: existing?.score || 0,
-        updatedAt: serverTimestamp()
-      };
-
-      currentSession = { ...payload };
-      localStorage.setItem("cg_session", JSON.stringify(currentSession));
-      renderSessionUI();
+      session = { ...payload };
+      localStorage.setItem("cg_session", JSON.stringify(session));
+      renderAuthAndHeader();
+      setPage(isAdminUser(session) ? "admin" : "cabinet");
 
       try {
-        await setDoc(doc(db, "users", docId), payload, { merge: true });
+        await setDoc(doc(db, "users", emailToDocId(email)), payload, { merge: true });
         await writeAudit(email, "Платформаға кірді / тіркелді");
+        showToast("Сәтті кірдіңіз");
       } catch (err) {
-        console.error("AUTH_ERROR:", err);
-        alert("Базаға жазу қатесі: " + (err?.code || err?.message || err));
+        showToast("База қатесі: " + (err?.code || err?.message));
       }
     });
 
-    els.logoutBtn.addEventListener("click", async () => {
-      const prevEmail = currentSession?.email;
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      const prev = session?.email;
       localStorage.removeItem("cg_session");
-      currentSession = null;
-      renderSessionUI();
-      if (prevEmail) {
-        try { await writeAudit(prevEmail, "Жүйеден шықты"); } catch {}
+      session = null;
+      renderAuthAndHeader();
+      setPage("home");
+      if (prev) { try { await writeAudit(prev, "Жүйеден шықты"); } catch {} }
+    });
+
+    modulesGrid.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-module]");
+      if (!btn) return;
+      if (!session) { showToast("Алдымен жүйеге кіріңіз"); setPage("home"); return; }
+      try {
+        await setDoc(doc(db, "users", emailToDocId(session.email)), { updatedAt: serverTimestamp() }, { merge: true });
+        await writeAudit(session.email, `Модуль аяқталды: ${btn.dataset.module}`);
+        showToast("Модуль аяқталды");
+      } catch (err) {
+        showToast("Сақтау қатесі: " + err.code);
       }
     });
 
-    async function addPoints(delta, label) {
-      if (!currentSession) return;
-      const docId = emailToDocId(currentSession.email);
-      const nextScore = (currentSession.score || 0) + delta;
-      currentSession = { ...currentSession, score: nextScore };
-      localStorage.setItem("cg_session", JSON.stringify(currentSession));
-      renderSessionUI();
+    quizForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!session) { showToast("Нәтижені сақтау үшін кіріңіз"); setPage("home"); return; }
+      let correct = 0;
+      QUESTIONS.forEach((q, idx) => {
+        const chosen = Number(quizForm.querySelector(`input[name="q${idx}"]:checked`)?.value);
+        if (chosen === q.ans) correct++;
+      });
+      const pct = Math.round((correct / QUESTIONS.length) * 100);
+      const level = pct >= 80 ? "Жоғары деңгей" : pct >= 50 ? "Орташа деңгей" : "Төмен деңгей";
+
+      document.getElementById("quizResultText").textContent = `Нәтиже: ${correct}/${QUESTIONS.length} (${pct}%) — ${level}`;
 
       try {
-        await updateDoc(doc(db, "users", docId), { score: nextScore, updatedAt: serverTimestamp() });
-        await writeAudit(currentSession.email, `${label} (${delta >= 0 ? "+" : ""}${delta})`);
+        await addDoc(collection(db, "quiz_results"), {
+          email: session.email, name: session.name, correct, total: QUESTIONS.length, pct, level, clientTime: Date.now()
+        });
+        await writeAudit(session.email, `Тест тапсырды: ${correct}/${QUESTIONS.length} (${pct}%)`);
+        showToast("Тест нәтижесі сақталды");
       } catch (err) {
-        console.error("SCORE_ERROR:", err);
-        alert("Ұпайды сақтау қатесі: " + (err?.code || err?.message || err));
+        showToast("Тест қатесі: " + err.code);
       }
-    }
-
-    document.querySelectorAll("button[data-lesson]").forEach(btn => {
-      btn.addEventListener("click", () => addPoints(10, `Сабақ: ${btn.dataset.lesson}`));
     });
-    document.getElementById("quiz1Good").addEventListener("click", () => addPoints(20, "1-тест: дұрыс"));
-    document.getElementById("quiz1Bad").addEventListener("click", () => addPoints(0, "1-тест: қате"));
-    document.getElementById("quiz2Good").addEventListener("click", () => addPoints(20, "2-тест: дұрыс"));
-    document.getElementById("quiz2Bad").addEventListener("click", () => addPoints(0, "2-тест: қате"));
 
-    function renderUsersTable() {
-      els.usersTableBody.innerHTML = latestUsers.map(u => {
+    function renderAdminTables() {
+      document.getElementById("statUsers").textContent = users.length;
+      document.getElementById("statAttempts").textContent = results.length;
+      const avg = results.length ? Math.round(results.reduce((s, r) => s + (r.pct || 0), 0) / results.length) : 0;
+      document.getElementById("statAvg").textContent = `${avg}%`;
+
+      document.getElementById("adminUsersBody").innerHTML = users.map(u => {
         const isSuper = u.email === SUPER_ADMIN_EMAIL;
-        const actionBtn = isSuper
+        const btn = isSuper
           ? `<span class="muted">Негізгі админ</span>`
           : u.role === "admin"
-            ? `<button type="button" data-action="demote" data-email="${u.email}">Рөлді алу</button>`
-            : `<button class="primary" type="button" data-action="promote" data-email="${u.email}">Админ беру</button>`;
-
-        return `
-          <tr>
-            <td>${u.name || "-"}</td>
-            <td>${u.email}</td>
-            <td><span class="badge">${u.role}</span></td>
-            <td>${u.score || 0}</td>
-            <td>${actionBtn}</td>
-          </tr>
-        `;
+            ? `<button type="button" data-role="student" data-email="${u.email}">Рөлді алу</button>`
+            : `<button class="btn-primary" type="button" data-role="admin" data-email="${u.email}">Рөлді admin ету</button>`;
+        return `<tr><td>${u.name || "-"}</td><td>${u.email}</td><td><span class="badge">${u.role}</span></td><td>${btn}</td></tr>`;
       }).join("");
+
+      const sortedRes = [...results].sort((a, b) => (b.clientTime || 0) - (a.clientTime || 0));
+      document.getElementById("adminResultsBody").innerHTML = sortedRes.map(r => `
+        <tr><td>${r.email}</td><td>${r.correct}/${r.total}</td><td>${r.pct}%</td><td><span class="badge">${r.level}</span></td></tr>
+      `).join("");
     }
 
-    els.usersTableBody.addEventListener("click", async (e) => {
-      const btn = e.target.closest("button[data-action]");
-      if (!btn || !currentSession) return;
-      const targetEmail = btn.dataset.email;
-      const nextRole = btn.dataset.action === "promote" ? "admin" : "student";
-
+    document.getElementById("adminUsersBody").addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-role]");
+      if (!btn || !session) return;
+      const target = btn.dataset.email;
+      const nextRole = btn.dataset.role;
       try {
-        await updateDoc(doc(db, "users", emailToDocId(targetEmail)), { role: nextRole });
-        await writeAudit(currentSession.email, `${targetEmail} қолданушысына '${nextRole}' рөлі берілді`);
+        await updateDoc(doc(db, "users", emailToDocId(target)), { role: nextRole });
+        await writeAudit(session.email, `${target} рөлі '${nextRole}' болып өзгертілді`);
+        showToast("Рөл жаңартылды");
       } catch (err) {
-        console.error("ROLE_ERROR:", err);
-        alert("Рөлді өзгерту қатесі: " + (err?.code || err?.message || err));
+        showToast("Рөл қатесі: " + err.code);
       }
     });
 
     onSnapshot(collection(db, "users"), (snap) => {
-      els.syncStatus.innerHTML = `<span class="status-dot"></span>Firestore қосулы`;
-      latestUsers = snap.docs.map(d => d.data());
-      renderUsersTable();
-      renderSessionUI();
+      document.getElementById("syncLabel").textContent = "Firestore қосулы";
+      users = snap.docs.map(d => d.data());
+      renderAuthAndHeader();
+      renderAdminTables();
     }, (err) => {
-      els.syncStatus.textContent = `Firestore қатесі: ${err.code}`;
+      document.getElementById("syncLabel").textContent = `Қате: ${err.code}`;
+    });
+
+    onSnapshot(query(collection(db, "quiz_results"), limit(50)), (snap) => {
+      results = snap.docs.map(d => d.data());
+      renderAdminTables();
     });
 
     onSnapshot(query(collection(db, "audit_logs"), limit(40)), (snap) => {
-      if (snap.empty) {
-        els.auditLogList.textContent = "Әзірге жазба жоқ.";
-        return;
-      }
-      const items = snap.docs
-        .map(d => d.data())
-        .sort((a, b) => (b.clientTime || b.createdAt?.toMillis?.() || 0) - (a.clientTime || a.createdAt?.toMillis?.() || 0));
-
-      els.auditLogList.innerHTML = items.map(item =>
-        `<div class="log-item"><strong>${item.actor || "-"}</strong> — ${item.action || ""}</div>`
-      ).join("");
-    }, (err) => {
-      console.error("AUDIT_ERROR:", err);
-      els.auditLogList.textContent = `Журнал қатесі: ${err.code}`;
+      const items = snap.docs.map(d => d.data()).sort((a, b) => (b.clientTime || 0) - (a.clientTime || 0));
+      document.getElementById("auditContainer").innerHTML = items.length
+        ? items.map(i => `<div class="log-item"><strong>${i.actor || "-"}</strong> — ${i.action || ""}</div>`).join("")
+        : "Әзірге жазба жоқ.";
     });
 
-    renderSessionUI();
+    renderAuthAndHeader();
+    setPage("home");
   </script>
 </body>
 </html>
