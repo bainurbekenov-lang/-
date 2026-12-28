@@ -6,9 +6,9 @@
   <link rel="icon" href="data:," />
   <title>CyberGuard KZ</title>
   <style>
-    :root {
+    :root, [data-theme="dark"] {
       --bg: #050b16;
-      --panel: rgba(11, 21, 40, 0.9);
+      --panel: rgba(11, 21, 40, 0.94);
       --panel-2: #11203b;
       --text: #f1f5f9;
       --muted: #94a3b8;
@@ -16,11 +16,11 @@
       --accent-2: #38bdf8;
       --accent-glow: rgba(14, 165, 233, 0.32);
       --ok: #10b981;
-      --border: rgba(148, 163, 184, 0.2);
+      --border: rgba(148, 163, 184, 0.22);
     }
     [data-theme="light"] {
       --bg: #eef4fb;
-      --panel: rgba(255, 255, 255, 0.94);
+      --panel: rgba(255, 255, 255, 0.96);
       --panel-2: #e2e8f0;
       --text: #0f172a;
       --muted: #475569;
@@ -28,7 +28,7 @@
       --accent-2: #0369a1;
       --accent-glow: rgba(2, 132, 199, 0.2);
       --ok: #059669;
-      --border: rgba(15, 23, 42, 0.14);
+      --border: rgba(15, 23, 42, 0.16);
     }
     * { box-sizing: border-box; }
     body {
@@ -126,7 +126,7 @@
       gap: 22px;
       min-height: 440px;
       align-content: center;
-      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.28);
+      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.22);
     }
     .pill {
       display: inline-flex;
@@ -535,7 +535,7 @@
         usersList: "Пайдаланушылар тізімі", resultsList: "Барлық тест нәтижелері",
         thName: "Аты", thRole: "Рөлі", thAction: "Әрекет", thUser: "Пайдаланушы", thTest: "Тест", thScore: "Нәтиже", thPct: "Пайызы", thLevel: "Деңгейі",
         qrTitle: "QR-код арқылы кіру", copyLink: "Сілтемені көшіру", close: "Жабу",
-        connected: "Firestore қосулы", copied: "Көшірілді", loggedIn: "Жеке кабинетке өттіңіз", modDone: "Модуль аяқталды", quizSaved: "Нәтиже сақталды"
+        connected: "Firestore қосулы", copied: "Көшірілді", loggedIn: "Жеке кабинетке өттіңіз", modDoneToQuiz: "Модуль аяқталды — тестке өттіңіз", quizSaved: "Нәтиже сақталды"
       },
       ru: {
         navHome: "Главная", navCabinet: "Кабинет", navQuiz: "Тесты", navAdmin: "Админ-панель",
@@ -556,7 +556,7 @@
         usersList: "Список пользователей", resultsList: "Результаты тестов",
         thName: "Имя", thRole: "Роль", thAction: "Действие", thUser: "Пользователь", thTest: "Тест", thScore: "Баллы", thPct: "Процент", thLevel: "Уровень",
         qrTitle: "Вход по QR-коду", copyLink: "Копировать ссылку", close: "Закрыть",
-        connected: "Firestore подключён", copied: "Скопировано", loggedIn: "Переход в кабинет", modDone: "Модуль завершён", quizSaved: "Результат сохранён"
+        connected: "Firestore подключён", copied: "Скопировано", loggedIn: "Переход в кабинет", modDoneToQuiz: "Модуль завершён — переход к тесту", quizSaved: "Результат сохранён"
       },
       en: {
         navHome: "Home", navCabinet: "Cabinet", navQuiz: "Quizzes", navAdmin: "Admin",
@@ -577,7 +577,7 @@
         usersList: "Users", resultsList: "Quiz Results",
         thName: "Name", thRole: "Role", thAction: "Action", thUser: "User", thTest: "Test", thScore: "Score", thPct: "Percent", thLevel: "Level",
         qrTitle: "QR Code Access", copyLink: "Copy Link", close: "Close",
-        connected: "Firestore connected", copied: "Copied", loggedIn: "Opened Cabinet", modDone: "Module completed", quizSaved: "Result saved"
+        connected: "Firestore connected", copied: "Copied", loggedIn: "Opened Cabinet", modDoneToQuiz: "Module completed — opened quiz", quizSaved: "Result saved"
       }
     };
 
@@ -660,7 +660,7 @@
     langSelect.value = lang;
     langSelectMobile.value = lang;
 
-    const shareUrl = window.location.protocol.startsWith("http") ? window.location.href : PUBLIC_URL;
+    const shareUrl = PUBLIC_URL;
     document.getElementById("urlLabel").textContent = shareUrl;
     document.getElementById("qrCodeImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(shareUrl)}`;
 
@@ -698,12 +698,16 @@
       showToast._t = setTimeout(() => toastEl.classList.add("hidden"), 2500);
     }
 
-    const theme = localStorage.getItem("cg_theme") || "dark";
-    document.documentElement.setAttribute("data-theme", theme);
-    document.querySelectorAll(".theme-toggle-btn").forEach(btn => btn.addEventListener("click", () => {
-      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    const savedTheme = localStorage.getItem("cg_theme") || "dark";
+    function applyTheme(next) {
       document.documentElement.setAttribute("data-theme", next);
+      document.body.setAttribute("data-theme", next);
       localStorage.setItem("cg_theme", next);
+    }
+    applyTheme(savedTheme);
+    document.querySelectorAll(".theme-toggle-btn").forEach(btn => btn.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(cur === "dark" ? "light" : "dark");
     }));
 
     const pages = {
@@ -738,6 +742,7 @@
       Object.entries(pages).forEach(([k, el]) => el.classList.toggle("hidden", k !== name));
       const navTarget = name === "module" ? "cabinet" : name;
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.page === navTarget));
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => setPage(b.dataset.page)));
@@ -897,11 +902,14 @@
       completedModules.add(m.id);
       localStorage.setItem("cg_modules", JSON.stringify([...completedModules]));
       renderModulesGrid();
-      openModule(activeModuleIndex);
+      activeTestId = activeModuleIndex < 4 ? "test1" : "test2";
+      document.getElementById("quizResultText").textContent = "";
+      renderQuiz();
+      setPage("quiz");
+      showToast(t("modDoneToQuiz"));
       try {
         await setDoc(doc(db, "users", emailToDocId(session.email)), { updatedAt: serverTimestamp() }, { merge: true });
-        await writeAudit(session.email, `MODULE:${m.id}`);
-        showToast(t("modDone"));
+        await writeAudit(session.email, `MODULE:${m.id}->QUIZ:${activeTestId}`);
       } catch (err) { showToast(err?.code || err?.message); }
     });
 
