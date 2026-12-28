@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
   <title>CyberGuard KZ — Киберқауіпсіздік платформасы</title>
   <style>
     :root {
@@ -48,9 +49,9 @@
       top: 0;
       z-index: 10;
     }
-    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: 0.3px; }
+    .brand { font-weight: 800; font-size: 1.15rem; }
     .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    button, input, select {
+    button, input {
       font: inherit;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -63,9 +64,9 @@
     button.success { background: var(--accent-2); color: #052010; border: none; }
     button.danger { background: var(--danger); color: #fff; border: none; }
     main {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 24px auto;
-      padding: 0 16px 48px;
+      padding: 0 16px 56px;
       display: grid;
       gap: 18px;
     }
@@ -75,7 +76,7 @@
       border-radius: 16px;
       padding: 20px;
     }
-    h2, h3 { margin: 0 0 12px; }
+    h2, h3 { margin: 0 0 10px; }
     .muted { color: var(--muted); font-size: 0.92rem; }
     .badge {
       display: inline-block;
@@ -86,6 +87,15 @@
       background: var(--panel-2);
       border: 1px solid var(--border);
     }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .lesson {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      gap: 8px;
+    }
     table { width: 100%; border-collapse: collapse; margin-top: 8px; }
     th, td {
       text-align: left;
@@ -93,10 +103,11 @@
       border-bottom: 1px solid var(--border);
       font-size: 0.92rem;
     }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
     .status-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 6px; background: var(--accent-2); }
     .hidden { display: none; }
     .log-item { padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 0.9rem; }
+    .qr-box { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .qr-box img { width: 148px; height: 148px; border-radius: 12px; background: #fff; padding: 6px; }
   </style>
 </head>
 <body>
@@ -124,24 +135,67 @@
       </form>
     </section>
 
-    <!-- Оқу модулі мен тест -->
-    <section class="card hidden" id="studentCard">
-      <div class="row" style="justify-content: space-between;">
+    <!-- QR-код арқылы жылдам өту -->
+    <section class="card">
+      <h2>QR-код арқылы кіру</h2>
+      <div class="qr-box">
+        <img id="qrImg" alt="CyberGuard KZ QR" />
         <div>
-          <h2>Фишингке қарсы оқу модулі</h2>
-          <p class="muted">Қысқа тест тапсырып, нәтижені нақты уақытта базаға жіберіңіз.</p>
+          <p class="muted" style="margin-top:0;">Телефон камерасымен сканерлеп, платформаға тікелей кіріңіз, сабақ оқыңыз және тест тапсырыңыз.</p>
+          <div class="row">
+            <button type="button" id="copyLinkBtn">Сілтемені көшіру</button>
+            <span class="muted" id="linkText"></span>
+          </div>
         </div>
-        <span class="badge" id="roleBadge">student</span>
-      </div>
-      <div style="margin-top: 12px;">
-        <p><strong>Сұрақ:</strong> Банктен «QR-код арқылы шотты растаңыз» деген күдікті SMS келді. Не істейсіз?</p>
-        <div class="row">
-          <button class="success" type="button" id="quizCorrectBtn">Ресми қосымшадан тексеремін (+20 балл)</button>
-          <button class="danger" type="button" id="quizWrongBtn">Сілтемеге өтіп, пароль жазамын (0 балл)</button>
-        </div>
-        <p class="muted" id="scoreText" style="margin-top: 10px;">Ұпай: 0</p>
       </div>
     </section>
+
+    <!-- Студент/Қолданушы кабинеті -->
+    <div id="workspace" class="hidden" style="display:grid; gap:18px;">
+      <section class="card">
+        <div class="row" style="justify-content: space-between;">
+          <div>
+            <h2>Фишингке қарсы оқу модульдері</h2>
+            <p class="muted">Әр сабақты оқып, нәтижені тіркеңіз.</p>
+          </div>
+          <div class="row">
+            <span class="badge" id="roleBadge">student</span>
+            <span class="badge" id="scoreBadge">Ұпай: 0</span>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="lesson">
+            <strong>1-сабақ: SMS және QR-фишинг</strong>
+            <span class="muted">Жалған банк хабарламалары мен QR-кодтар арқылы логин ұрлауды ажырату.</span>
+            <button class="primary" type="button" data-lesson="SMS және QR-фишинг">Сабақты аяқтау (+10)</button>
+          </div>
+          <div class="lesson">
+            <strong>2-сабақ: Сілтемелер мен 2FA қорғанысы</strong>
+            <span class="muted">Доменді тексеру, қос факторлы аутентификация және күдікті хаттар.</span>
+            <button class="primary" type="button" data-lesson="Сілтемелер мен 2FA">Сабақты аяқтау (+10)</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card grid-2">
+        <div>
+          <h3>1-тест: Күдікті SMS</h3>
+          <p class="muted">Банктен «QR-код арқылы шотты растаңыз» деген SMS келді. Не істейсіз?</p>
+          <div class="row">
+            <button class="success" type="button" id="quiz1Good">Ресми қосымшадан тексеремін (+20)</button>
+            <button class="danger" type="button" id="quiz1Bad">Сілтемеге өтемін (0)</button>
+          </div>
+        </div>
+        <div>
+          <h3>2-тест: Құпия сөз және домен</h3>
+          <p class="muted">Почтаға <code>paypa1-secure.com</code> хат келді. Дұрыс әрекет қайсы?</p>
+          <div class="row">
+            <button class="success" type="button" id="quiz2Good">Хатты елемеймін / фишинг ретінде белгілеймін (+20)</button>
+            <button class="danger" type="button" id="quiz2Bad">Пароль жазамын (0)</button>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <!-- Админ панель -->
     <section class="card hidden" id="adminCard">
@@ -174,7 +228,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import {
       getFirestore, collection, doc, setDoc, updateDoc, addDoc,
-      onSnapshot, query, orderBy, limit, serverTimestamp
+      onSnapshot, query, limit, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -191,6 +245,20 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
+    const shareUrl = window.location.href;
+    document.getElementById("linkText").textContent = shareUrl;
+    document.getElementById("qrImg").src =
+      `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(shareUrl)}`;
+
+    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        alert("Сілтеме көшірілді!");
+      } catch {
+        alert(shareUrl);
+      }
+    });
+
     const els = {
       syncStatus: document.getElementById("syncStatus"),
       currentUserLabel: document.getElementById("currentUserLabel"),
@@ -200,11 +268,9 @@
       authForm: document.getElementById("authForm"),
       nameInput: document.getElementById("nameInput"),
       emailInput: document.getElementById("emailInput"),
-      studentCard: document.getElementById("studentCard"),
+      workspace: document.getElementById("workspace"),
       roleBadge: document.getElementById("roleBadge"),
-      scoreText: document.getElementById("scoreText"),
-      quizCorrectBtn: document.getElementById("quizCorrectBtn"),
-      quizWrongBtn: document.getElementById("quizWrongBtn"),
+      scoreBadge: document.getElementById("scoreBadge"),
       adminCard: document.getElementById("adminCard"),
       usersTableBody: document.getElementById("usersTableBody"),
       auditLogList: document.getElementById("auditLogList")
@@ -229,14 +295,15 @@
       await addDoc(collection(db, "audit_logs"), {
         actor,
         action,
-        createdAt: serverTimestamp()
+        createdAt: serverTimestamp(),
+        clientTime: Date.now()
       });
     }
 
     function renderSessionUI() {
       if (!currentSession) {
         els.authCard.classList.remove("hidden");
-        els.studentCard.classList.add("hidden");
+        els.workspace.classList.add("hidden");
         els.adminCard.classList.add("hidden");
         els.logoutBtn.classList.add("hidden");
         els.currentUserLabel.textContent = "Қонақ";
@@ -252,11 +319,11 @@
       localStorage.setItem("cg_session", JSON.stringify(currentSession));
 
       els.authCard.classList.add("hidden");
-      els.studentCard.classList.remove("hidden");
+      els.workspace.classList.remove("hidden");
       els.logoutBtn.classList.remove("hidden");
       els.currentUserLabel.textContent = `${currentSession.name} (${currentSession.email})`;
       els.roleBadge.textContent = currentSession.role;
-      els.scoreText.textContent = `Ұпай: ${currentSession.score || 0}`;
+      els.scoreBadge.textContent = `Ұпай: ${currentSession.score || 0}`;
 
       const isAdmin =
         currentSession.role === "admin" ||
@@ -270,13 +337,13 @@
       const name = els.nameInput.value.trim();
       const email = els.emailInput.value.trim().toLowerCase();
       const docId = emailToDocId(email);
-      const role = email === SUPER_ADMIN_EMAIL ? "super_admin" : "student";
-
       const existing = latestUsers.find(u => u.email === email);
+      const role = email === SUPER_ADMIN_EMAIL ? "super_admin" : (existing?.role || "student");
+
       const payload = {
         name: name || existing?.name || email,
         email,
-        role: email === SUPER_ADMIN_EMAIL ? "super_admin" : (existing?.role || role),
+        role,
         score: existing?.score || 0,
         updatedAt: serverTimestamp()
       };
@@ -299,17 +366,12 @@
       localStorage.removeItem("cg_session");
       currentSession = null;
       renderSessionUI();
-
       if (prevEmail) {
-        try {
-          await writeAudit(prevEmail, "Жүйеден шықты");
-        } catch (err) {
-          console.error("LOGOUT_AUDIT_ERROR:", err);
-        }
+        try { await writeAudit(prevEmail, "Жүйеден шықты"); } catch {}
       }
     });
 
-    async function submitQuiz(delta, label) {
+    async function addPoints(delta, label) {
       if (!currentSession) return;
       const docId = emailToDocId(currentSession.email);
       const nextScore = (currentSession.score || 0) + delta;
@@ -319,15 +381,20 @@
 
       try {
         await updateDoc(doc(db, "users", docId), { score: nextScore, updatedAt: serverTimestamp() });
-        await writeAudit(currentSession.email, `Тест: ${label} (${delta >= 0 ? "+" : ""}${delta})`);
+        await writeAudit(currentSession.email, `${label} (${delta >= 0 ? "+" : ""}${delta})`);
       } catch (err) {
-        console.error("QUIZ_ERROR:", err);
+        console.error("SCORE_ERROR:", err);
         alert("Ұпайды сақтау қатесі: " + (err?.code || err?.message || err));
       }
     }
 
-    els.quizCorrectBtn.addEventListener("click", () => submitQuiz(20, "Дұрыс жауап"));
-    els.quizWrongBtn.addEventListener("click", () => submitQuiz(0, "Қате жауап"));
+    document.querySelectorAll("button[data-lesson]").forEach(btn => {
+      btn.addEventListener("click", () => addPoints(10, `Сабақ: ${btn.dataset.lesson}`));
+    });
+    document.getElementById("quiz1Good").addEventListener("click", () => addPoints(20, "1-тест: дұрыс"));
+    document.getElementById("quiz1Bad").addEventListener("click", () => addPoints(0, "1-тест: қате"));
+    document.getElementById("quiz2Good").addEventListener("click", () => addPoints(20, "2-тест: дұрыс"));
+    document.getElementById("quiz2Bad").addEventListener("click", () => addPoints(0, "2-тест: қате"));
 
     function renderUsersTable() {
       els.usersTableBody.innerHTML = latestUsers.map(u => {
@@ -374,17 +441,21 @@
       els.syncStatus.textContent = `Firestore қатесі: ${err.code}`;
     });
 
-    onSnapshot(query(collection(db, "audit_logs"), orderBy("createdAt", "desc"), limit(25)), (snap) => {
+    onSnapshot(query(collection(db, "audit_logs"), limit(40)), (snap) => {
       if (snap.empty) {
         els.auditLogList.textContent = "Әзірге жазба жоқ.";
         return;
       }
-      els.auditLogList.innerHTML = snap.docs.map(d => {
-        const item = d.data();
-        return `<div class="log-item"><strong>${item.actor || "-"}</strong> — ${item.action || ""}</div>`;
-      }).join("");
+      const items = snap.docs
+        .map(d => d.data())
+        .sort((a, b) => (b.clientTime || b.createdAt?.toMillis?.() || 0) - (a.clientTime || a.createdAt?.toMillis?.() || 0));
+
+      els.auditLogList.innerHTML = items.map(item =>
+        `<div class="log-item"><strong>${item.actor || "-"}</strong> — ${item.action || ""}</div>`
+      ).join("");
     }, (err) => {
       console.error("AUDIT_ERROR:", err);
+      els.auditLogList.textContent = `Журнал қатесі: ${err.code}`;
     });
 
     renderSessionUI();
